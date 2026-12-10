@@ -78,7 +78,7 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Brand / Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
+        <a href="#" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
           <div className={`w-8 h-8 rounded-md border flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
             isFiltered
               ? "border-[var(--accent-gold)]/60 bg-[var(--bg-elevated)] text-[var(--accent-gold)]"
@@ -91,7 +91,7 @@ export function Navbar() {
             )}
           </div>
           <div>
-            <span className="font-serif text-lg sm:text-xl font-medium tracking-wide text-[var(--text-primary)] group-hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap">
+            <span className="font-serif text-base sm:text-xl font-medium tracking-wide text-[var(--text-primary)] group-hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap">
               Samritha S
             </span>
             <span className={`hidden sm:block text-[9px] uppercase tracking-widest font-mono ${
@@ -139,7 +139,7 @@ export function Navbar() {
         </nav>
 
         {/* Action Right: Filter Toggle + Mobile Menu Button */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <FilterToggle />
 
           <button

@@ -47,12 +47,16 @@ export function WallSection() {
   const [honeypot, setHoneypot] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [notesLoading, setNotesLoading] = useState(true);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
     fetch("/api/wall")
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.notes && data.notes.length > 0) {
+        if (!active) return;
+        if (data?.notes && Array.isArray(data.notes) && data.notes.length > 0) {
           setNotes(
             data.notes.map((n: { id: string; name: string | null; message: string; created_at?: string }, i: number) => ({
               id: n.id,
@@ -64,7 +68,13 @@ export function WallSection() {
           );
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setNotesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [submitted]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -73,9 +83,10 @@ export function WallSection() {
     if (!message.trim()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
     try {
-      await fetch("/api/wall", {
+      const res = await fetch("/api/wall", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -84,14 +95,18 @@ export function WallSection() {
           honeypot,
         }),
       });
-    } catch {
-      // Graceful fallback
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Could not post your note right now.");
+      }
+      setSubmitted(true);
+      setMessage("");
+      setName("");
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Could not post your note right now.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setIsSubmitting(false);
-    setSubmitted(true);
-    setMessage("");
-    setName("");
   };
 
   return (
@@ -195,6 +210,12 @@ export function WallSection() {
                   />
                 </div>
 
+                {submitError && (
+                  <p role="alert" className="text-xs text-red-200 bg-red-950/50 border border-red-400/40 rounded-lg px-3 py-2">
+                    {submitError}
+                  </p>
+                )}
+
                 <ParticleButton
                   type="submit"
                   disabled={isSubmitting}
@@ -209,7 +230,16 @@ export function WallSection() {
 
           {/* Organic Pinboard Staggered Notes Column: Thoughtful distribution of Forest Green, Warm Ivory, Periwinkle & Deep Purple */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-            {notes.map((note, idx) => {
+            {notesLoading ? (
+              <div className="sm:col-span-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-8 text-center text-sm text-[var(--text-primary)]/70">
+                Loading notes from the wall…
+              </div>
+            ) : notes.length === 0 ? (
+              <div className="sm:col-span-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-8 text-center text-sm text-[var(--text-primary)]/70">
+                No notes pinned yet — be the first to leave one!
+              </div>
+            ) : (
+            notes.map((note, idx) => {
               const mod = idx % 4;
               const isLight = mod === 1 || mod === 2;
               const cardSurface =
@@ -244,7 +274,8 @@ export function WallSection() {
                 </p>
               </motion.div>
               );
-            })}
+            })
+            )}
           </div>
         </div>
       </div>

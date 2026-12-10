@@ -28,7 +28,7 @@ export function FilterToggle() {
           }}
           disabled={isTransitioning}
           aria-pressed={!isFiltered}
-          className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
+          className={`relative z-10 flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
             !isFiltered
               ? "text-[var(--text-on-dark)] font-semibold"
               : "text-[var(--text-primary)]/75 hover:text-[var(--text-primary)]"
@@ -55,7 +55,7 @@ export function FilterToggle() {
           }}
           disabled={isTransitioning}
           aria-pressed={isFiltered}
-          className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
+          className={`relative z-10 flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide transition-colors duration-200 cursor-pointer ${
             isFiltered
               ? "text-[var(--text-on-dark)] font-semibold"
               : "text-[var(--text-primary)]/75 hover:text-[var(--text-primary)]"

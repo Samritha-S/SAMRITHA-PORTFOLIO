@@ -38,6 +38,7 @@ export function GitHubSection() {
   const [ghData, setGhData] = useState<GitHubTelemetry | null>(null);
   const [lcData, setLcData] = useState<LeetCodeTelemetry | null>(null);
   const [loading, setLoading] = useState(true);
+  const [telemetryError, setTelemetryError] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -45,13 +46,19 @@ export function GitHubSection() {
     const lcUser = encodeURIComponent(github.leetcodeUsername || "sam0mega404");
 
     fetch(`/api/telemetry?github=${ghUser}&leetcode=${lcUser}`)
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error("Telemetry request failed");
+        return res.json();
+      })
       .then((json) => {
         if (!active || !json) return;
         setGhData(json.github ?? null);
         setLcData(json.leetcode ?? null);
+        setTelemetryError(!json.github && !json.leetcode);
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) setTelemetryError(true);
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -191,6 +198,11 @@ export function GitHubSection() {
             GitHub, LeetCode &amp; Open Source
           </h2>
           <div className="gold-hairline w-24 mx-auto mt-4" />
+          {telemetryError && !loading && (
+            <p className="text-xs font-mono text-[var(--text-primary)]/60 mt-3">
+              Live GitHub/LeetCode telemetry is temporarily unavailable; showing fallback baseline.
+            </p>
+          )}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <a
               href={github.url}

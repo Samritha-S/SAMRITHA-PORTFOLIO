@@ -1,109 +1,97 @@
 # Samritha S — Interactive Personal Archive & Technical Portfolio
 
-A dual-personality interactive portfolio with a seamless, signature morph transition between the warm personal **Unfiltered View ("Mystic Amethyst")** and the composed technical **Filtered View ("Blue Noir")**, tied together with a unifying antique gold (`#C9A24B`) inlay accent.
+A dual-mode personal archive and technical portfolio with an animated transition between the warm, editorial **Unfiltered View** and the dark **Filtered (Tech) View**.
 
-Built with Next.js 15, React 19, TypeScript, Tailwind CSS, **KokonutUI**, **Bklit UI**, and Motion.
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion (`motion/react`)**, **KokonutUI**, and **Bklit UI**.
 
 ---
 
-## 🏛️ Architecture & Project Structure
+## About This Project
 
-The project is structured as a decoupled monorepo adhering strictly to the **Critical Security Requirement (§6.2)**: the admin app is completely isolated and cannot be reached or discovered through the public site.
+This monorepo contains two decoupled Next.js applications sharing a JSON/Supabase content layer:
+
+- **`apps/web` (Public Portfolio — Port 3000):**
+  - **Dual-View Architecture (`ViewContext`):** Visitors start in **Unfiltered View** (warm ivory/sage/forest-green palette, Canva scrapbook collage, personal timeline, interactive hobby cards, and moderated Wall of Little Notes) and can switch seamlessly to **Filtered (Tech) View** (Midnight Navy palette, tech scrapbook collage, engineering milestones, filterable project cards, technology stack, competitions & research, live GitHub/LeetCode telemetry, and resume download). The active mode is persisted in `localStorage`.
+  - **Content & API Routes:** Reads initial site content from `/api/content` (backed by Supabase when configured, or `data/portfolio-content.json` and `portfolio-defaults.ts` as local fallbacks). Includes `/api/wall` (visitor notes submission + approved notes feed), `/api/contact` (contact form persistence/validation), and `/api/telemetry` (live GitHub & LeetCode stats with graceful fallback when offline or rate-limited).
+  - **Honest Scope Notes:** The contact form and Wall of Little Notes validate inputs, show inline loading/error/empty states, and write to the configured data store (`Supabase` or local JSON fallback); there is no outbound SMTP email server configured in `apps/web` by default.
+- **`apps/studio` (Private Admin Studio — Port 3001):**
+  - Standalone Next.js app for managing milestones, projects, photos, blog posts, theme settings, and moderating visitor notes submitted to the Wall.
+
+---
+
+## Project Structure
 
 ```text
 ├── apps/
-│   ├── web/                     # Public Portfolio App (Next.js 15 App Router)
-│   │   ├── components.json      # Configured with @kokonutui and @bklit registries
-│   │   ├── src/
-│   │   │   ├── app/             # Page & public API routes (/api/wall, /api/content)
-│   │   │   ├── components/
-│   │   │   │   ├── kokonutui/   # Button, ParticleButton, Card, FilterToggle
-│   │   │   │   ├── bklit/       # AreaChart, CommitGraph (data visualizations)
-│   │   │   │   ├── unfiltered/  # Hero, About, Journey, Interests, Wall of Notes
-│   │   │   │   ├── filtered/    # Hero, About, Journey, Projects, Skills, CP, GitHub, Resume
-│   │   │   │   └── shared/      # Navbar, Footer, Blog, Photo Gallery, Contact
-│   │   │   ├── context/         # ViewContext (seamless state & localStorage sync)
-│   │   │   └── lib/             # Utilities (cn, tailwind merge)
+│   ├── web/                     # Public portfolio app (Next.js 16 App Router)
+│   │   ├── public/collage/      # Complete Unfiltered & Tech Canva scrapbook PNGs
+│   │   └── src/
+│   │       ├── app/             # Page, error/404 boundaries, & API routes
+│   │       ├── components/
+│   │       │   ├── bklit/       # AreaChart, CommitGraph (telemetry visualizations)
+│   │       │   ├── filtered/    # Tech View hero, timeline, projects, skills, CP, GitHub, resume
+│   │       │   ├── kokonutui/   # Button, ParticleButton, Card, FilterToggle, ConstellationField
+│   │       │   ├── shared/      # Navbar, Footer, Blog, PhotoGallery, ContactSection
+│   │       │   └── unfiltered/  # Unfiltered hero, timeline, interests, WallSection
+│   │       ├── context/         # ViewContext (view state, live content & localStorage sync)
+│   │       └── lib/             # Data store, defaults, Supabase client & helpers
 │   │
 │   └── studio/                  # Private Content Management Studio (Port 3001)
-│       ├── src/
-│       │   └── app/page.tsx     # Journey CRUD, Wall Moderation Queue, Projects, Resume Link
-│
+├── data/
+│   └── portfolio-content.json   # Local JSON fallback store
 ├── package.json                 # Monorepo scripts
-└── pnpm-workspace.yaml          # PNPM workspace definition
+└── pnpm-workspace.yaml          # PNPM workspace configuration
 ```
 
 ---
 
-## 🚀 Quick Start
+## How to Run It
 
-### 1. Run the Public Portfolio
+### Prerequisites
+- **Node.js 20+**
+- **pnpm** (`npm install -g pnpm` if not installed)
+
+### 1. Install Dependencies
 ```bash
+pnpm install
+```
+
+### 2. Environment Variables (Optional)
+Both apps work out of the box using the local `data/portfolio-content.json` fallback. To enable Supabase persistence, create `apps/web/.env.local` (and `apps/studio/.env.local`) with:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 3. Run Locally
+```bash
+# Public Portfolio (http://localhost:3000)
 pnpm dev
-# or: cd apps/web && pnpm dev
-```
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-- Default view on first visit is **Unfiltered ("Mystic Amethyst")**.
-- Click the top-right persistent control **"Filter the site"** to trigger the signature morph into the **Filtered ("Blue Noir")** technical portfolio.
-
-### 2. Run the Private Admin Studio
-```bash
+# Private Admin Studio (http://localhost:3001)
 pnpm dev:studio
-# or: cd apps/studio && pnpm dev
 ```
-Open **[http://localhost:3001](http://localhost:3001)** in your browser.
 
-- **Journey Milestones Manager**: Add real personal or engineering milestones, edit entries, or delete design placeholders.
-- **Wall Moderation Queue**: Review visitor comments submitted through the Wall of Notes. Approve them to go live or reject spam.
-- **Projects & Prototypes**: Manage hackathons, descriptions, tags, and live demo links.
-- **Resume Manager**: Update the downloadable resume PDF URL.
-
----
-
-## 🎨 Design System
-
-### 1. Dual Palettes
-- **Unfiltered ("Mystic Amethyst")**:
-  - `bg-base`: `#2C3436` (Weathered Pewter)
-  - `bg-elevated`: `#4B3C58` (Mystic Amethyst)
-  - `accent-primary`: `#91967A` (Sage Drift)
-  - `accent-secondary`: `#607785` (Dusk Blue)
-  - `text-primary`: `#E3DDC7` (Sand & Shell)
-  - `accent-gold`: `#C9A24B` (Antique Gold Inlay)
-- **Filtered ("Blue Noir")**:
-  - `bg-base`: `#011627` (Blue Noir)
-  - `bg-elevated`: `#303D3B` (Hawthorne Green)
-  - `accent-primary`: `#795663` (Royal Scepter)
-  - `accent-secondary`: `#8A9688` (Thistle)
-  - `text-primary`: `#D9BCAF` (Dusky Rose)
-  - `accent-gold`: `#C9A24B` (Consistent Unifying Thread)
-
-### 2. Bespoke Micro-Interactions
-- **Interests & Hobbies**:
-  - *Music*: Interactive waveform scrub audio visualizer.
-  - *Mint Chocolate Chip*: Interactive flavor bite tracker and scoop animation.
-  - *Marvel*: Cinema lore flip card revealing favorite quotes.
-  - *Walking*: Ambient step path visualizer and stride accumulator.
-  - *Petting Every Dog I See*: Interactive cursor-follow tail wag and pet counter.
-  - *Poetry & Writing*: Parchment flip notebook card.
-  - *Travelling*: Postcards stack with interactive card focus.
-- **Bklit UI Data Visualizations**:
-  - Real-time development velocity area chart with smooth cubic bezier paths.
-  - 24-week GitHub contribution heatmap grid and telemetry badges.
-
----
-
-## 🛠️ Verification & Build Commands
-
+### 4. Typecheck, Lint & Production Build
 ```bash
-# Build public web app
-pnpm --filter web build
+# Typecheck
+pnpm --filter web exec tsc --noEmit
+pnpm --filter studio exec tsc --noEmit
 
-# Build admin studio
-pnpm --filter studio build
+# Lint web app
+pnpm --filter web exec eslint src/
 
-# Build all apps
+# Production build (both apps)
 pnpm build
 ```
-Both applications build with **zero TypeScript errors and zero warnings**.
+
+---
+
+## AI Usage Disclosure
+
+AI coding assistance (Google Antigravity / Gemini) was used during the development of this project for:
+- Scaffolding and refactoring React/TypeScript components, Tailwind CSS v4 responsive layouts, and `motion/react` animations.
+- Implementing API route fallback handling, loading/empty/error states, and `next/image` asset integration.
+- Upgrading workspace dependencies and drafting/updating project documentation.
+
+All portfolio copy, personal stories, project descriptions, design direction, Canva scrapbook collages, and final review decisions were created and curated by Samritha S.
