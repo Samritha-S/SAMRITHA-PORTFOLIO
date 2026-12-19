@@ -723,7 +723,7 @@ function MarvelCardFlipModule() {
         <div className="absolute inset-0 backface-hidden rounded-xl p-6 bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-colors flex flex-col justify-between shadow-sm">
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="text-xs uppercase tracking-wider font-semibold text-[var(--surface-plum)]/80 shrink-0">
+              <span className="text-xs uppercase tracking-wider font-semibold text-[var(--surface-plum)] shrink-0">
                 Cinema &amp; Lore
               </span>
               <span className={`text-[10px] px-2.5 py-0.5 rounded font-mono border font-bold flex items-center gap-1 truncate max-w-[60%] transition-colors ${characterBadgeClasses}`}>
@@ -839,7 +839,7 @@ function DogPettingModule() {
       className="rounded-[32px] p-6 bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 transition-all duration-300 relative overflow-hidden cursor-pointer select-none group shadow-sm"
     >
       <div className="flex items-center justify-between mb-4">
-        <span className="text-xs uppercase tracking-wider font-semibold text-[var(--accent-secondary)]">
+        <span className="text-xs uppercase tracking-wider font-semibold text-[var(--surface-plum)]">
           Universal Law
         </span>
         <div className="flex items-center gap-1.5 text-xs text-[var(--accent-gold)] font-mono px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)]">
@@ -888,7 +888,7 @@ function PoetryModule() {
       className="rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm p-6 bg-[var(--bg-base)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-all duration-300 relative overflow-hidden cursor-pointer select-none group shadow-sm"
     >
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2 text-[var(--accent-secondary)]">
+        <div className="flex items-center gap-2 text-[var(--surface-plum)]">
           <BookOpen className="w-5 h-5" />
           <span className="text-xs uppercase tracking-wider font-semibold">Poetry & Words</span>
         </div>
@@ -962,7 +962,7 @@ function TravellingCardStackModule() {
   return (
     <div className="rounded-2xl p-6 sm:p-8 bg-[var(--bg-base)] border border-[var(--border-subtle)] shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-        <div className="flex items-center gap-2.5 text-[var(--accent-secondary)]">
+        <div className="flex items-center gap-2.5 text-[var(--surface-plum)]">
           <Compass className="w-5 h-5 text-[var(--accent-gold)]" />
           <h3 className="font-serif text-2xl font-medium text-[var(--text-primary)]">
             Travelling & Postcards From the Future
