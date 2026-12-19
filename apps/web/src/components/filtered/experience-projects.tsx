@@ -15,7 +15,17 @@ interface ProjectItem {
   repoUrl?: string;
   award?: string;
   badge?: string;
+  featured?: boolean;
 }
+
+const FEATURED_TITLES = new Set([
+  "KHATA",
+  "Saans",
+  "RippleGuard",
+  "FlawScope",
+  "Utsav Planner",
+  "StadiumPulse",
+]);
 
 const projects: ProjectItem[] = [
   {
@@ -27,6 +37,7 @@ const projects: ProjectItem[] = [
     tags: ["Python", "JavaScript", "Voice AI", "Docker", "Vercel"],
     repoUrl: "https://github.com/Samritha-S/build-for-bharat-voice",
     demoUrl: "https://build-for-bharat-voice-backend.vercel.app",
+    featured: true,
   },
   {
     id: "saans",
@@ -37,6 +48,7 @@ const projects: ProjectItem[] = [
     tags: ["React", "Vite", "TypeScript", "FastAPI", "Docker"],
     repoUrl: "https://github.com/Samritha-S/saans",
     demoUrl: "https://saans-murex.vercel.app",
+    featured: true,
   },
   {
     id: "rippleguard",
@@ -47,6 +59,7 @@ const projects: ProjectItem[] = [
     tags: ["Python", "Graph Intelligence", "Supply Chain", "Risk Scoring"],
     repoUrl: "https://github.com/Samritha-S/RIPPLEGUARD",
     award: "UN SDG 9",
+    featured: true,
   },
   {
     id: "flawscope",
@@ -57,6 +70,7 @@ const projects: ProjectItem[] = [
     tags: ["Python", "Streamlit", "Speech Analytics", "Audio"],
     repoUrl: "https://github.com/Samritha-S/FLAWSCOPE",
     demoUrl: "https://flawscope.streamlit.app/",
+    featured: true,
   },
   {
     id: "utsav-planner",
@@ -68,6 +82,7 @@ const projects: ProjectItem[] = [
     repoUrl: "https://github.com/Samritha-S/UTSAV",
     demoUrl: "https://utsav-phi-self.vercel.app",
     award: "PromptWars Hackathon",
+    featured: true,
   },
   {
     id: "stadiumpulse",
@@ -79,6 +94,93 @@ const projects: ProjectItem[] = [
     repoUrl: "https://github.com/Samritha-S/STADIUMPULSE",
     demoUrl: "https://stadiumpulse-eight.vercel.app",
     award: "PromptWars Virtual",
+    featured: true,
+  },
+  {
+    id: "votewise-ai",
+    title: "VoteWise AI",
+    category: "GenAI & Web",
+    description:
+      "Intelligent civic engagement platform powered by Google Gemini across 6 Indian languages — fact-checking electoral myths and providing transparent access to candidate financial and criminal records.",
+    tags: ["TypeScript", "JavaScript", "Gemini", "Docker", "Cloud Run"],
+    repoUrl: "https://github.com/Samritha-S/VoteWise-AI",
+  },
+  {
+    id: "stadianav",
+    title: "StadiaNav",
+    category: "GenAI & Web",
+    description:
+      "Smart stadium digital twin integrating real-time SOS synchronization, AI-driven crowd intelligence, FanZone interactions, and a centralized admin platform for live event decision-making.",
+    tags: ["TypeScript", "Python", "Docker", "Vercel"],
+    repoUrl: "https://github.com/Samritha-S/STADIANAVI-APPLICATION",
+    demoUrl: "https://stadianav-digital-twin.vercel.app",
+  },
+  {
+    id: "imprint",
+    title: "Imprint",
+    category: "GenAI & Web",
+    description:
+      "Carbon footprint tracker for India featuring bill and receipt scanning, habit tracking, localized community comparisons, and an interactive agentic AI companion named Pip.",
+    tags: ["JavaScript", "TypeScript", "Docker", "Agentic AI"],
+    repoUrl: "https://github.com/Samritha-S/IMPRINT",
+  },
+  {
+    id: "roadsos",
+    title: "RoadSOS",
+    category: "GenAI & Web",
+    description:
+      "Offline-first emergency road-safety SOS mobile application built with Flutter, Dart, SQLite, and Google Gemini.",
+    tags: ["Flutter", "Dart", "SQLite", "Kotlin", "Gemini"],
+    repoUrl: "https://github.com/Samritha-S/ROADSOS",
+  },
+  {
+    id: "codeimpact-4096mb",
+    title: "CodeImpact (4096mb)",
+    category: "Data & ML",
+    description:
+      "Backend and AI reasoning engine slice of CodeImpact (HB-26 Hack Battle) — focused on codebase ingestion and chunking for semantic code search and drift-aware auditing.",
+    tags: ["Python", "Ingestion & Chunking", "Developer Tooling"],
+    repoUrl: "https://github.com/Samritha-S/4096mb",
+    award: "HB-26 Hack Battle",
+  },
+  {
+    id: "abtalks",
+    title: "ABTalks",
+    category: "GenAI & Web",
+    description:
+      "Redesign of the ABTalks 60-day coding challenge platform for Indian college students, built with Next.js 15 and deployed on Vercel.",
+    tags: ["Next.js 15", "JavaScript", "CSS", "Vercel"],
+    repoUrl: "https://github.com/Samritha-S/ABTalks",
+    demoUrl: "https://ab-talks-ruddy.vercel.app",
+  },
+  {
+    id: "smart-library-portal",
+    title: "Smart Library Portal",
+    category: "GenAI & Web",
+    description:
+      "Library book availability portal built with TypeScript and PL/pgSQL and deployed on Vercel.",
+    tags: ["TypeScript", "PL/pgSQL", "JavaScript", "Vercel"],
+    repoUrl: "https://github.com/Samritha-S/Smart-Library-Book-Availability-Portal",
+    demoUrl: "https://libre-nine-rose.vercel.app",
+  },
+  {
+    id: "anti-procrastination-room",
+    title: "Anti-Procrastination Room",
+    category: "Data & ML",
+    description:
+      "First Python project — a lightweight gamified study companion built with Tkinter to help stay focused while studying.",
+    tags: ["Python", "Tkinter"],
+    repoUrl: "https://github.com/Samritha-S/Anti-Procrastination-Room",
+  },
+  {
+    id: "samritha-portfolio",
+    title: "Samritha Portfolio",
+    category: "GenAI & Web",
+    description:
+      "This dual-mode interactive personal archive and technical portfolio monorepo built with Next.js, React, TypeScript, Tailwind CSS, and Supabase.",
+    tags: ["TypeScript", "Next.js", "Tailwind CSS", "Supabase"],
+    repoUrl: "https://github.com/Samritha-S/SAMRITHA-PORTFOLIO",
+    demoUrl: "https://samritha-portfolio-web.vercel.app",
   },
 ];
 
@@ -99,7 +201,7 @@ interface RawProject {
 
 export function ExperienceProjects() {
   const { liveContent } = useView();
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("Featured");
   const [projectList, setProjectList] = useState<ProjectItem[]>(projects);
 
   useEffect(() => {
@@ -115,17 +217,20 @@ export function ExperienceProjects() {
           repoUrl: p.repo_url || undefined,
           award: p.award || undefined,
           badge: p.badge || undefined,
+          featured: FEATURED_TITLES.has(p.title),
         }))
       );
     }
   }, [liveContent.projects]);
 
-  const categories = ["All", "GenAI & Web", "Data & ML"];
+  const categories = ["Featured", "GenAI & Web", "Data & ML", "All Projects"];
 
   const filteredProjects =
-    filter === "All"
-      ? projectList
-      : projectList.filter((p) => p.category === filter);
+    filter === "Featured"
+      ? projectList.filter((p) => p.featured)
+      : filter === "All Projects"
+        ? projectList
+        : projectList.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 section-elevated relative overflow-hidden">

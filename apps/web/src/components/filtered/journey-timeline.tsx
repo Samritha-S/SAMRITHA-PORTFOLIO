@@ -15,45 +15,45 @@ export interface TechMilestone {
 const defaultFilteredMilestones: TechMilestone[] = [
   {
     id: "f1",
-    year: "2026",
-    title: "Research Abstract Published at ICSHI 2026",
+    year: "2025",
+    title: "The First Build",
     story:
-      "Sole author of an AICTE-sponsored research abstract on Digital Twins in Healthcare.",
+      "Where curiosity turned into code. My journey started with Python and a small project called Anti-Procrastination Room, a gamified study companion built with Tkinter. It was my first attempt at turning an everyday problem into something functional. What started as learning to code gradually became an interest in experimenting, building and figuring things out independently.",
   },
   {
     id: "f2",
-    year: "2026",
-    title: "IEEE Computer Society Hack Battle (HB-26)",
+    year: "2025–2026",
+    title: "Beyond the Basics",
     story:
-      "36-hour hackathon participant on Developer Tooling; led ingestion and chunking for codebase intelligence.",
+      "One interest was never going to be enough. I started exploring different corners of technology, from cricket analytics and speech processing to AI, sustainability and digital twins. Built projects like FlawScope, IPL Powerplay Score Prediction and CarbonTrace, experimenting with Python, data analysis, machine learning and application development. I also began exploring research, eventually publishing a sole-authored abstract on Digital Twins in Healthcare at AICTE-sponsored ICSHI 2026.",
   },
   {
     id: "f3",
     year: "2026",
-    title: "Smart India Hackathon 2026",
+    title: "Learning by Building, Competing by Creating",
     story:
-      "Hardware-track submission for FenceSense, an intelligent electric fence monitoring system.",
+      "Ideas, deadlines and a lot of building. Hackathons became an opportunity to take ideas beyond prototypes. Built DonorDash for Zayathon, earning a Consolation Prize, and secured first place at the Grand Finale of Titan's Odyssey. Became a Grand Finalist at CodeWars v3.0 and participated in design and innovation challenges, including Pixel Era, where I secured second place.",
   },
   {
     id: "f4",
     year: "2026",
-    title: "PromptWars Virtual (StadiumPulse)",
+    title: "A Bigger Playground",
     story:
-      "Five challenges completed; engineered StadiumPulse, a GenAI crowd safety and stadium operations system.",
+      "From experimenting with tools to building complete products. Explored full-stack development and AI-assisted engineering through PromptWars Virtual. Completed six challenges, with five rankings released, including a best rank of #114. Built projects such as StadiumPulse, a generative-AI-powered stadium crowd-safety system, and StadiaNav, a solo-built interactive 3D stadium digital twin developed in a week using Google Antigravity.",
   },
   {
     id: "f5",
     year: "2026",
-    title: "Founder's Office Intern — Imagivite Technology Pvt. Ltd.",
+    title: "Building for the Real World",
     story:
-      "Bookymet QA testing and authored BRDs/PRDs for a regional ride-hailing venture.",
+      "Technology should solve problems beyond the screen. Built KHATA, a voice-first business management tool designed around the realities of small shopkeepers. Selected as a Grand Finalist at Scaler × Wispr Flow's India Runs on Voice 2026, among the top 500 teams from over 1 lakh registrations. Also gained industry exposure through a Founder's Office internship at Imagivite Technology, working on product QA, user research and business documentation.",
   },
   {
     id: "f6",
-    year: "2026",
-    title: "ABTalks Vicodathon",
+    year: "PRESENT",
+    title: "Still Exploring",
     story:
-      "Solo redesign of the ABTalks platform across three mobile-first screens using Antigravity and Vite/React/Tailwind.",
+      "Never quite done learning. Currently strengthening my foundations in Java, data structures and algorithms while exploring competitive programming, Cloud Computing and DevOps. Still building, questioning assumptions, exploring unfamiliar fields and looking for the next interesting problem to work on.",
   },
 ];
 
