@@ -88,9 +88,11 @@ export function Navbar() {
           : "bg-[var(--bg-base)]/40 backdrop-blur-sm"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 ${
+        isFiltered ? "xl:grid xl:grid-cols-[1fr_auto_1fr]" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"
+      }`}>
         {/* Brand / Logo */}
-        <a href="#" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+        <a href="#" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 justify-self-start">
           <div className={`w-8 h-8 rounded-md border flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
             isFiltered
               ? "border-[var(--accent-gold)]/60 bg-[var(--bg-elevated)] text-[var(--accent-gold)]"
@@ -115,7 +117,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Morphic Navigation Links */}
-        <nav className={`hidden lg:flex items-center gap-1 p-1 rounded-full ${
+        <nav className={`hidden lg:flex items-center gap-1 p-1 rounded-full justify-self-center ${
           isFiltered ? "bg-[var(--bg-base)]/60 border border-[var(--border-subtle)]" : "bg-transparent"
         }`}>
           {currentLinks.map((link) => {
@@ -151,7 +153,7 @@ export function Navbar() {
         </nav>
 
         {/* Action Right: Filter Toggle + Mobile Menu Button */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 justify-self-end">
           <FilterToggle />
 
           <button
