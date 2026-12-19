@@ -82,11 +82,10 @@ const DEFAULT_TRACKS: MusicTrack[] = [
   { id: "t3", title: "For a Reason", artist: "Karan Aujla", previewUrl: null },
   { id: "t4", title: "Until I Found You", artist: "Stephen Sanchez", previewUrl: null },
   { id: "t5", title: "Pal Pal", artist: "AliSoomroMusic", previewUrl: null },
-  { id: "t6", title: "Blue (Explicit)", artist: "Rey Mars Camahalan", previewUrl: null },
-  { id: "t7", title: "Arz Kiya Hai", artist: "Anuv Jain", previewUrl: null },
-  { id: "t8", title: "Amsham", artist: "Aksomaniac", previewUrl: null },
-  { id: "t9", title: "Boyfriend", artist: "Karan Aujla", previewUrl: null },
-  { id: "t10", title: "Udi Udi", artist: "Aneesh", previewUrl: null },
+  { id: "t6", title: "Arz Kiya Hai", artist: "Anuv Jain", previewUrl: null },
+  { id: "t7", title: "Amsham", artist: "Aksomaniac", previewUrl: null },
+  { id: "t8", title: "Boyfriend", artist: "Karan Aujla", previewUrl: null },
+  { id: "t9", title: "Udi Udi", artist: "Aneesh", previewUrl: null },
 ];
 
 /* 1. Music Waveform — Audio Deck Container with 3D Flip */
@@ -142,6 +141,7 @@ function MusicModule() {
       .then((data) => {
         if (!active || !Array.isArray(data?.tracks) || data.tracks.length === 0) return;
         setTracks(data.tracks);
+        setTrackIndex((prev) => (prev < data.tracks.length ? prev : 0));
       })
       .catch(() => {
         // Keep metadata fallback list
