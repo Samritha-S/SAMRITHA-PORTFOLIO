@@ -118,8 +118,6 @@ export default function StudioDashboard() {
     loadAll();
   }, [loadAll]);
 
-  const pendingCount = notes.filter((n) => !n.approved).length;
-
   const handleLogout = async () => {
     await fetch("/api/logout", { method: "POST" });
     window.location.href = "/login";
@@ -172,7 +170,7 @@ export default function StudioDashboard() {
               { id: "sections",   icon: LayoutTemplate, label: "Portfolio Sections", count: null, badge: false },
               { id: "projects",   icon: Layers,         label: "Projects & Tech",    count: projects.length, badge: false },
               { id: "milestones", icon: Compass,        label: "Journey Milestones", count: milestones.length, badge: false },
-              { id: "wall",       icon: MessageSquare,   label: "Wall Moderation",    count: pendingCount, badge: pendingCount > 0 },
+              { id: "wall",       icon: MessageSquare,   label: "Wall of Notes",      count: notes.length, badge: false },
               { id: "posts",      icon: BookOpen,        label: "Blog & Stories",     count: posts.length, badge: false },
               { id: "photos",     icon: Image,           label: "Photo Gallery",      count: photos.length, badge: false },
               { id: "resume",     icon: FileText,        label: "Resume File",        count: null, badge: false },
@@ -732,14 +730,6 @@ function MilestonesTab({ milestones, onRefresh }: { milestones: Milestone[]; onR
 
 // ─── Wall Tab ─────────────────────────────────────────────────────────────────
 function WallTab({ notes, onRefresh }: { notes: WallNote[]; onRefresh: () => void }) {
-  const handleApprove = async (id: string, approved: boolean) => {
-    await api("/api/notes", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, approved }),
-    });
-    onRefresh();
-  };
   const handleDelete = async (id: string) => {
     await api("/api/notes", {
       method: "DELETE",
@@ -749,59 +739,28 @@ function WallTab({ notes, onRefresh }: { notes: WallNote[]; onRefresh: () => voi
     onRefresh();
   };
 
-  const pending  = notes.filter((n) => !n.approved);
-  const approved = notes.filter((n) => n.approved);
-
   return (
     <div>
       <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#21262d] mb-6">
         <div>
-          <h2 className="text-lg font-semibold text-white">Wall Moderation</h2>
-          <p className="text-xs text-[#8b949e] mt-0.5">Approve visitor notes before they appear on the public wall.</p>
+          <h2 className="text-lg font-semibold text-white">Wall of Notes</h2>
+          <p className="text-xs text-[#8b949e] mt-0.5">Notes posted by visitors appear live on the wall. Remove any note below.</p>
         </div>
         <button
           type="button"
           onClick={onRefresh}
           className="px-3 py-1.5 rounded-lg bg-[#0d1117] border border-[#30363d] text-xs text-[#e6edf3] hover:border-[#C9A24B]/60 cursor-pointer"
         >
-          Refresh Queue
+          Refresh
         </button>
-      </div>
-
-      <div className="mb-8">
-        <h3 className="text-xs font-mono uppercase tracking-widest text-amber-400 mb-3">
-          Pending ({pending.length})
-        </h3>
-        {pending.length > 0 ? (
-          <div className="space-y-3">
-            {pending.map((n) => (
-              <div key={n.id} className="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30">
-                <p className="text-xs font-mono text-amber-400 mb-1">{n.name ?? "Anonymous"}</p>
-                <p className="text-sm text-white">{n.message}</p>
-                <div className="flex gap-2 mt-3">
-                  <button onClick={() => handleApprove(n.id, true)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-emerald-400 text-xs cursor-pointer hover:bg-emerald-950">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Approve
-                  </button>
-                  <button onClick={() => handleDelete(n.id)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-950/40 border border-red-500/30 text-red-400 text-xs cursor-pointer hover:bg-red-950">
-                    <Trash2 className="w-3.5 h-3.5" /> Reject
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-xs text-[#8b949e] italic">No pending notes awaiting approval.</p>
-        )}
       </div>
 
       <div>
         <h3 className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">
-          Approved ({approved.length})
+          All Notes ({notes.length})
         </h3>
         <div className="space-y-2">
-          {approved.map((n) => (
+          {notes.map((n) => (
             <div key={n.id} className="flex items-start justify-between gap-4 p-3 rounded-xl bg-[#0d1117] border border-[#21262d]">
               <div>
                 <p className="text-xs font-mono text-[#C9A24B]">{n.name ?? "Anonymous"}</p>
@@ -813,7 +772,7 @@ function WallTab({ notes, onRefresh }: { notes: WallNote[]; onRefresh: () => voi
               </button>
             </div>
           ))}
-          {approved.length === 0 && <p className="text-xs text-[#8b949e] italic">No approved notes yet.</p>}
+          {notes.length === 0 && <p className="text-xs text-[#8b949e] italic">No notes on the wall yet.</p>}
         </div>
       </div>
     </div>

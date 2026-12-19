@@ -83,6 +83,7 @@ export interface GitHubConfig {
 
 export interface ContactConfig {
   email: string;
+  unfilteredEmail?: string;
   linkedin: string;
   github: string;
   instagram: string;
@@ -230,6 +231,7 @@ export const DEFAULT_SECTIONS: PortfolioSections = {
   },
   contact: {
     email: "samritha.25cse@sonatech.ac.in",
+    unfilteredEmail: "samritha.s1106@gmail.com",
     linkedin: "https://linkedin.com/in/samritha-s/",
     github: "https://github.com/Samritha-S",
     instagram: "https://www.instagram.com/s4mszn.zip/",

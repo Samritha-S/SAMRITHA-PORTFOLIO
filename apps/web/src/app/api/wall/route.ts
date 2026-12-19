@@ -13,15 +13,12 @@ interface StoredNote {
 }
 
 export async function GET() {
-  const localNotes = ((readContentStore().notes as StoredNote[] | undefined) ?? []).filter(
-    (n) => n.approved === true
-  );
+  const localNotes = (readContentStore().notes as StoredNote[] | undefined) ?? [];
 
   try {
     const { data, error } = await supabase
       .from("wall_notes")
       .select("id, name, message, created_at")
-      .eq("approved", true)
       .order("created_at", { ascending: false });
 
     if (!error && Array.isArray(data) && data.length > 0) {
@@ -58,7 +55,7 @@ export async function POST(req: NextRequest) {
         .insert({
           name: cleanName,
           message: cleanMessage,
-          approved: false,
+          approved: true,
         })
         .select("id")
         .single();
@@ -77,7 +74,7 @@ export async function POST(req: NextRequest) {
           id: insertedId,
           name: cleanName,
           message: cleanMessage,
-          approved: false,
+          approved: true,
           created_at: createdAt,
         },
         ...(store.notes ?? []),
@@ -87,7 +84,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       persisted: savedToSupabase,
-      message: "Note submitted for moderation.",
+      message: "Note pinned to the wall!",
     });
   } catch {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });

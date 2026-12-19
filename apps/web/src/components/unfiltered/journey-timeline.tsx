@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 
 export interface JourneyMilestone {
   id: string;
-  year: string;
+  year?: string;
   title: string;
   story: string;
 }
@@ -15,31 +15,27 @@ export interface JourneyMilestone {
 const defaultUnfilteredMilestones: JourneyMilestone[] = [
   {
     id: "u1",
-    year: "2024",
-    title: "Learning to Slow Down & Listen",
+    title: "A Little Too Particular About Aesthetics",
     story:
-      "Began spending hours taking long walks with no destination, discovering that the thoughts that arrive in stillness are often the ones worth keeping.",
+      "I care about the little details, visual harmony, and making things feel just right. I love experimenting with design and finding beauty in the way things come together.",
   },
   {
     id: "u2",
-    year: "2023",
-    title: "The Year of Ink & Cinema",
+    title: "Never Taking Things at Face Value",
     story:
-      "Filled journals with half-written poems, late-night character sketches, and rewatching Captain America until I could recite Steve's lines by heart.",
+      "I'm naturally curious and tend to question things rather than simply accept them. I love understanding the why behind things, challenging assumptions, and looking at ideas from different perspectives.",
   },
   {
     id: "u3",
-    year: "2022",
-    title: "Curiosity Takes Root",
+    title: "Never Quite Just One Thing",
     story:
-      "Discovered how thrilling it is to take something complex apart just to understand how ordinary people make extraordinary things work.",
+      "I have a hard time sticking to just one interest. I enjoy exploring different fields, picking up unfamiliar skills, and finding connections between things that don't necessarily seem related.",
   },
   {
     id: "u4",
-    year: "Earlier Days",
-    title: "The Habit of Observing",
+    title: "Still Figuring Things Out",
     story:
-      "Turned small moments into full narratives in my head, finding beauty in rainy windows, stray dogs, and quiet library corners.",
+      "I have big ambitions, plenty of questions, and a lot left to discover. I'm learning to embrace the uncertainty, enjoy the process, and let myself grow along the way.",
   },
 ];
 
@@ -88,9 +84,9 @@ export function UnfilteredJourneyTimeline({
         </div>
 
         {/* Timeline Container with Glowing Gold Spine */}
-        <div className="relative pl-8 sm:pl-36">
+        <div className="relative pl-8 sm:pl-12">
           {/* Continuous Glowing Gold Spine */}
-          <div className="absolute left-2 sm:left-28 top-3 bottom-6 w-[2px] gold-spine rounded-full pointer-events-none" />
+          <div className="absolute left-2 sm:left-4 top-3 bottom-6 w-[2px] gold-spine rounded-full pointer-events-none" />
 
           <div className="space-y-12">
             {milestones.map((item, index) => (
@@ -102,13 +98,6 @@ export function UnfilteredJourneyTimeline({
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="relative group"
               >
-                {/* Year Label on the Left (Desktop) */}
-                <div className="hidden sm:block absolute -left-36 top-1 text-right w-20">
-                  <span className="font-serif text-base font-semibold text-[var(--accent-primary)] tracking-wide group-hover:text-[var(--accent-gold)] transition-colors">
-                    {item.year}
-                  </span>
-                </div>
-
                 {/* Glowing Gold Timeline Node */}
                 <div className="absolute -left-[30px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-[var(--bg-base)] border-2 border-[var(--accent-gold)] shadow-[0_0_10px_var(--gold-glow)] group-hover:bg-[var(--accent-gold)] group-hover:shadow-[0_0_16px_var(--accent-gold)] transition-all duration-300 flex items-center justify-center">
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)] group-hover:bg-[var(--bg-base)]" />
@@ -126,9 +115,6 @@ export function UnfilteredJourneyTimeline({
                     <div
                       className={`p-6 sm:p-7 rounded-xl border hover:border-[var(--accent-gold)] transition-all duration-300 shadow-md relative ${cardBg}`}
                     >
-                      <div className={`sm:hidden text-xs font-serif font-bold mb-1.5 ${isLavender ? "text-[var(--accent-primary)]" : "text-[var(--accent-secondary)]"}`}>
-                        {item.year}
-                      </div>
                       <h3 className={`font-serif text-xl font-medium mb-2.5 flex items-center justify-between ${isLavender ? "text-[var(--text-primary)]" : "text-[var(--text-on-dark)]"}`}>
                         <span>{item.title}</span>
                         <Sparkles className="w-4 h-4 text-[var(--accent-gold)] opacity-0 group-hover:opacity-100 transition-opacity" />

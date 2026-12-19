@@ -13,34 +13,10 @@ interface WallNote {
   tilt: string;
 }
 
-const initialNotes: WallNote[] = [
-  {
-    id: "1",
-    name: "A fellow wanderer",
-    message: "Your writing on ordinary afternoons resonated deeply. Keep observing the little things.",
-    createdAt: "Yesterday",
-    tilt: "-rotate-1 sm:-rotate-2",
-  },
-  {
-    id: "2",
-    name: null, // anonymous
-    message: "Pet every dog you see! That is the single best rule for a happy life.",
-    createdAt: "3 days ago",
-    tilt: "rotate-1 sm:rotate-1.5",
-  },
-  {
-    id: "3",
-    name: "Kavya",
-    message: "The Water Lily Pond palette is so fresh and cheerful. Loved reading your stories here.",
-    createdAt: "Last week",
-    tilt: "-rotate-1",
-  },
-];
-
 const tilts = ["-rotate-1 sm:-rotate-2", "rotate-1 sm:rotate-1.5", "-rotate-1", "rotate-2"];
 
 export function WallSection() {
-  const [notes, setNotes] = useState<WallNote[]>(initialNotes);
+  const [notes, setNotes] = useState<WallNote[]>([]);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [isAnonymous, setIsAnonymous] = useState(false);
@@ -56,7 +32,7 @@ export function WallSection() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active) return;
-        if (data?.notes && Array.isArray(data.notes) && data.notes.length > 0) {
+        if (data?.notes && Array.isArray(data.notes)) {
           setNotes(
             data.notes.map((n: { id: string; name: string | null; message: string; created_at?: string }, i: number) => ({
               id: n.id,
@@ -137,10 +113,10 @@ export function WallSection() {
               <div className="p-6 rounded-xl bg-[#271B36]/65 border border-[var(--accent-gold)]/40 text-center">
                 <CheckCircle2 className="w-8 h-8 text-[var(--accent-gold)] mx-auto mb-2" />
                 <h4 className="font-serif text-lg font-medium text-[var(--text-on-dark)]">
-                  Note Received!
+                  Note Pinned!
                 </h4>
                 <p className="text-xs text-[var(--text-on-dark)]/80 mt-1 leading-relaxed">
-                  Your message has been placed in Samritha&apos;s mailbox. Once approved by moderation, it will appear on the wall. ✨
+                  Your note is now live on the wall. ✨
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}

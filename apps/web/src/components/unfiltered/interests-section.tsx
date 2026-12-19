@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Music,
@@ -12,6 +12,12 @@ import {
   Volume2,
   VolumeX,
   RotateCw,
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Rewind,
+  FastForward,
 } from "lucide-react";
 
 export function InterestsSection() {
@@ -61,74 +67,458 @@ export function InterestsSection() {
   );
 }
 
-/* 1. Music Waveform — Audio Deck Container */
+interface MusicTrack {
+  id: string;
+  title: string;
+  artist: string;
+  previewUrl: string | null;
+  artworkUrl?: string | null;
+}
+
+// Shuffled fallback list matching /api/music so the card renders immediately.
+const DEFAULT_TRACKS: MusicTrack[] = [
+  { id: "t1", title: "I Think They Call This Love", artist: "Matthew Ifield", previewUrl: null },
+  { id: "t2", title: "Jhol", artist: "Maanu & Annural Khalid", previewUrl: null },
+  { id: "t3", title: "For a Reason", artist: "Karan Aujla", previewUrl: null },
+  { id: "t4", title: "Until I Found You", artist: "Stephen Sanchez", previewUrl: null },
+  { id: "t5", title: "Pal Pal", artist: "AliSoomroMusic", previewUrl: null },
+  { id: "t6", title: "Blue (Explicit)", artist: "Rey Mars Camahalan", previewUrl: null },
+  { id: "t7", title: "Arz Kiya Hai", artist: "Anuv Jain", previewUrl: null },
+  { id: "t8", title: "Amsham", artist: "Aksomaniac", previewUrl: null },
+  { id: "t9", title: "Boyfriend", artist: "Karan Aujla", previewUrl: null },
+  { id: "t10", title: "Udi Udi", artist: "Aneesh", previewUrl: null },
+];
+
+/* 1. Music Waveform — Audio Deck Container with 3D Flip */
 function MusicModule() {
+  const [tracks, setTracks] = useState<MusicTrack[]>(DEFAULT_TRACKS);
+  const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [scrubPosition, setScrubPosition] = useState(35);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [scrubPosition, setScrubPosition] = useState(0);
+  const [statusNote, setStatusNote] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const shouldAutoPlayRef = useRef(false);
+  const fadeFrameRef = useRef<number | null>(null);
+  const isTransitionFadeRef = useRef(false);
+
+  const cancelFade = useCallback(() => {
+    if (fadeFrameRef.current !== null) {
+      cancelAnimationFrame(fadeFrameRef.current);
+      fadeFrameRef.current = null;
+    }
+  }, []);
+
+  const fadeVolume = useCallback(
+    (audio: HTMLAudioElement, from: number, to: number, durationMs: number) => {
+      cancelFade();
+      const clampedFrom = Math.max(0, Math.min(1, from));
+      const clampedTo = Math.max(0, Math.min(1, to));
+      audio.volume = clampedFrom;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.max(0, Math.min(1, (now - start) / durationMs));
+        audio.volume = Math.max(0, Math.min(1, clampedFrom + (clampedTo - clampedFrom) * progress));
+        if (progress < 1) {
+          fadeFrameRef.current = requestAnimationFrame(tick);
+        } else {
+          fadeFrameRef.current = null;
+        }
+      };
+      fadeFrameRef.current = requestAnimationFrame(tick);
+    },
+    [cancelFade]
+  );
+
+  useEffect(() => cancelFade, [cancelFade]);
+
   const bars = [40, 65, 85, 30, 95, 75, 45, 90, 60, 100, 70, 50, 80, 65, 90, 40, 75, 95, 55, 35];
+  const currentTrack = tracks[trackIndex] ?? DEFAULT_TRACKS[0];
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/music")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data?.tracks) || data.tracks.length === 0) return;
+        setTracks(data.tracks);
+      })
+      .catch(() => {
+        // Keep metadata fallback list
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const changeTrack = useCallback(
+    (delta: number, autoPlay?: boolean, fromTransition = false) => {
+      cancelFade();
+      isTransitionFadeRef.current = fromTransition;
+      setTrackIndex((prev) => (prev + delta + tracks.length) % tracks.length);
+      setScrubPosition(0);
+      setStatusNote(null);
+      shouldAutoPlayRef.current = autoPlay ?? isPlaying;
+    },
+    [tracks.length, isPlaying, cancelFade]
+  );
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!currentTrack?.previewUrl) {
+      audio.pause();
+      audio.removeAttribute("src");
+      if (shouldAutoPlayRef.current) {
+        shouldAutoPlayRef.current = false;
+        isTransitionFadeRef.current = false;
+        setIsPlaying(false);
+        setStatusNote("Preview unavailable");
+      }
+      return;
+    }
+
+    if (audio.src !== currentTrack.previewUrl) {
+      audio.src = currentTrack.previewUrl;
+      audio.load();
+    }
+
+    if (shouldAutoPlayRef.current) {
+      const useFadeIn = isTransitionFadeRef.current;
+      shouldAutoPlayRef.current = false;
+      isTransitionFadeRef.current = false;
+      if (useFadeIn) {
+        audio.volume = 0;
+      } else {
+        cancelFade();
+        audio.volume = 1;
+      }
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          setStatusNote(null);
+          if (useFadeIn) {
+            fadeVolume(audio, 0, 1, 1100);
+          }
+        })
+        .catch(() => {
+          audio.volume = 1;
+          setIsPlaying(false);
+          setStatusNote("Tap play to start");
+        });
+    }
+  }, [currentTrack?.previewUrl, trackIndex, cancelFade, fadeVolume]);
+
+  const togglePlay = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!currentTrack?.previewUrl) {
+      setIsPlaying(false);
+      setStatusNote("Preview unavailable");
+      return;
+    }
+
+    cancelFade();
+    if (isPlaying) {
+      audio.pause();
+      audio.volume = 1;
+      setIsPlaying(false);
+    } else {
+      if (audio.src !== currentTrack.previewUrl) {
+        audio.src = currentTrack.previewUrl;
+      }
+      audio.volume = 0.2;
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          setStatusNote(null);
+          fadeVolume(audio, 0.2, 1, 450);
+        })
+        .catch(() => {
+          audio.volume = 1;
+          setIsPlaying(false);
+          setStatusNote("Preview blocked");
+        });
+    }
+  };
+
+  const seekBy = (seconds: number) => {
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    cancelFade();
+    const next = Math.max(0, Math.min(audio.duration, audio.currentTime + seconds));
+    audio.currentTime = next;
+    if (audio.duration - next > 1.8) audio.volume = 1;
+    setScrubPosition((next / audio.duration) * 100);
+  };
+
+  const handleScrub = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const percent = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    setScrubPosition(percent);
+    const audio = audioRef.current;
+    if (audio && Number.isFinite(audio.duration) && audio.duration > 0) {
+      cancelFade();
+      const next = (percent / 100) * audio.duration;
+      audio.currentTime = next;
+      if (audio.duration - next > 1.8) audio.volume = 1;
+    }
+  };
 
   return (
-    <div className="rounded-lg p-6 bg-[var(--bg-base)] border-l-4 border-l-[var(--accent-secondary)] border-y border-r border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 transition-all duration-300 relative overflow-hidden shadow-sm">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2 text-[var(--accent-secondary)]">
-          <Music className="w-5 h-5" />
-          <span className="text-xs uppercase tracking-wider font-semibold font-mono">
-            Track Audio Dock
-          </span>
-        </div>
-        <button
-          onClick={() => setIsPlaying(!isPlaying)}
-          aria-label="Toggle music sound state"
-          className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-gold)] hover:scale-105 transition-transform cursor-pointer"
-        >
-          {isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-        </button>
-      </div>
-
-      <h3 className="font-serif text-xl font-medium text-[var(--text-primary)] mb-2">
-        Songs on Infinite Loop
-      </h3>
-      <p className="text-xs text-[var(--text-primary)]/75 leading-relaxed mb-6">
-        The songs I replay too much until every note, bassline, and subtle whisper feels like a home I know by heart.
-      </p>
-
-      {/* Interactive Waveform Scrub */}
-      <div
-        className="h-16 flex items-end justify-between gap-1 py-2 cursor-pointer bg-[var(--bg-elevated)]/60 rounded-md px-3 border border-[var(--border-subtle)]"
-        onClick={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const percent = ((e.clientX - rect.left) / rect.width) * 100;
-          setScrubPosition(Math.max(0, Math.min(100, percent)));
+    <div
+      onClick={() => setIsFlipped((f) => !f)}
+      className="perspective-1000 h-[310px] select-none group cursor-pointer"
+    >
+      {/* Persistent audio element outside the 3D faces so flipping never interrupts playback */}
+      <audio
+        ref={audioRef}
+        preload="metadata"
+        onTimeUpdate={(e) => {
+          const el = e.currentTarget;
+          if (Number.isFinite(el.duration) && el.duration > 0) {
+            setScrubPosition((el.currentTime / el.duration) * 100);
+            const remaining = el.duration - el.currentTime;
+            if (!el.paused && el.duration > 3 && remaining <= 1.8) {
+              cancelFade();
+              el.volume = Math.max(0, Math.min(1, remaining / 1.8));
+            }
+          }
         }}
+        onEnded={() => changeTrack(1, true, true)}
+      />
+
+      <motion.div
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
+        className="w-full h-full relative transform-style-3d rounded-lg"
       >
-        {bars.map((height, i) => {
-          const barPercent = (i / (bars.length - 1)) * 100;
-          const isPassed = barPercent <= scrubPosition;
-          return (
-            <motion.div
-              key={i}
-              animate={{
-                height: isPlaying ? [`${height * 0.4}%`, `${height}%`, `${height * 0.6}%`] : `${height}%`,
-              }}
-              transition={{
-                duration: 0.8 + (i % 5) * 0.15,
-                repeat: Infinity,
-                repeatType: "reverse",
-              }}
-              style={{
-                backgroundColor: isPassed ? "var(--accent-gold)" : "rgba(139, 95, 191, 0.35)",
-              }}
-              className="w-1.5 rounded-sm transition-colors duration-150"
-            />
-          );
-        })}
-      </div>
-      <div className="flex justify-between items-center text-[10px] text-[var(--text-primary)]/60 mt-3">
-        <span>Click bar to scrub waveform</span>
-        <span className="text-[var(--accent-gold)] font-medium">
-          {isPlaying ? "● Now Vibing" : "▶ Tap icon to play"}
-        </span>
-      </div>
+        {/* FRONT FACE */}
+        <div className="absolute inset-0 backface-hidden rounded-lg p-6 bg-[var(--bg-base)] border-l-4 border-l-[var(--accent-secondary)] border-y border-r border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2 text-[var(--accent-secondary)]">
+                <Music className="w-5 h-5" />
+                <span className="text-xs uppercase tracking-wider font-semibold font-mono">
+                  Track Audio Dock
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsFlipped(true);
+                  }}
+                  aria-label="Flip card to view song and artist"
+                  title="Show song & artist"
+                  className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-gold)] hover:scale-105 transition-transform cursor-pointer"
+                >
+                  <RotateCw className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    togglePlay();
+                  }}
+                  aria-label={isPlaying ? "Pause song" : "Play song"}
+                  className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-gold)] hover:scale-105 transition-transform cursor-pointer"
+                >
+                  {isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <h3 className="font-serif text-xl font-medium text-[var(--text-primary)] mb-1.5">
+              Songs on Infinite Loop
+            </h3>
+            <p className="text-xs text-[var(--text-primary)]/75 leading-relaxed mb-4">
+              The songs I replay too much until every note, bassline, and subtle whisper feels like a home I know by heart.
+            </p>
+          </div>
+
+          <div>
+            {/* Interactive Waveform Scrub */}
+            <div
+              className="h-14 flex items-end justify-between gap-1 py-2 cursor-pointer bg-[var(--bg-elevated)]/60 rounded-md px-3 border border-[var(--border-subtle)]"
+              onClick={handleScrub}
+            >
+              {bars.map((height, i) => {
+                const barPercent = (i / (bars.length - 1)) * 100;
+                const isPassed = barPercent <= scrubPosition;
+                return (
+                  <motion.div
+                    key={i}
+                    animate={{
+                      height: isPlaying ? [`${height * 0.4}%`, `${height}%`, `${height * 0.6}%`] : `${height}%`,
+                    }}
+                    transition={{
+                      duration: 0.8 + (i % 5) * 0.15,
+                      repeat: isPlaying ? Infinity : 0,
+                      repeatType: "reverse",
+                    }}
+                    style={{
+                      backgroundColor: isPassed ? "var(--accent-gold)" : "rgba(139, 95, 191, 0.35)",
+                    }}
+                    className="w-1.5 rounded-sm transition-colors duration-150"
+                  />
+                );
+              })}
+            </div>
+
+            {/* Transport Controls */}
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  changeTrack(-1, undefined, isPlaying);
+                }}
+                aria-label="Previous song"
+                className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]/80 hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)]/50 transition-colors cursor-pointer"
+              >
+                <SkipBack className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  seekBy(-5);
+                }}
+                aria-label="Rewind 5 seconds"
+                className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]/80 hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)]/50 transition-colors cursor-pointer"
+              >
+                <Rewind className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  togglePlay();
+                }}
+                aria-label={isPlaying ? "Pause song" : "Play song"}
+                className="px-3 py-1.5 rounded-md bg-[var(--accent-secondary)] text-[var(--text-on-dark)] hover:brightness-110 transition-all cursor-pointer flex items-center gap-1"
+              >
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  seekBy(5);
+                }}
+                aria-label="Fast-forward 5 seconds"
+                className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]/80 hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)]/50 transition-colors cursor-pointer"
+              >
+                <FastForward className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  changeTrack(1, undefined, isPlaying);
+                }}
+                aria-label="Next song"
+                className="p-1.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]/80 hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)]/50 transition-colors cursor-pointer"
+              >
+                <SkipForward className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="flex justify-between items-center text-[10px] text-[var(--text-primary)]/60 mt-2">
+              <span>{statusNote ?? "Tap card for track details"}</span>
+              <span className="text-[var(--accent-gold)] font-medium">
+                {isPlaying ? "● Now Playing" : `${trackIndex + 1}/${tracks.length}`}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* BACK FACE (180deg flipped): Song Name & Singer */}
+        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-lg p-6 bg-[var(--surface-amethyst)] border-2 border-[var(--accent-gold)]/60 flex flex-col justify-between shadow-md">
+          <div className="flex justify-between items-center text-[10px] font-mono text-[var(--accent-gold)]">
+            <span className="flex items-center gap-1.5 uppercase tracking-wider">
+              <Music className="w-3.5 h-3.5" /> Now Spinning
+            </span>
+            <div className="flex items-center gap-2">
+              <span>{trackIndex + 1}/{tracks.length}</span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsFlipped(false);
+                }}
+                aria-label="Flip back to audio dock"
+                title="Back to player"
+                className="p-1 rounded-md border border-[var(--accent-gold)]/40 text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-colors cursor-pointer"
+              >
+                <RotateCw className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+
+          <div className="text-center my-auto px-2">
+            <p className="font-serif text-xl sm:text-2xl text-[var(--text-on-dark)] leading-snug">
+              {currentTrack.title}
+            </p>
+            <p className="text-xs font-mono text-[var(--accent-gold)] mt-2.5 tracking-wide">
+              {currentTrack.artist}
+            </p>
+            {statusNote && (
+              <p className="text-[10px] text-[var(--text-on-dark)]/65 mt-2">
+                {statusNote}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  changeTrack(-1, undefined, isPlaying);
+                }}
+                aria-label="Previous song"
+                className="p-1.5 rounded-md border border-[var(--accent-gold)]/40 text-[var(--text-on-dark)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
+              >
+                <SkipBack className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  togglePlay();
+                }}
+                aria-label={isPlaying ? "Pause song" : "Play song"}
+                className="px-3.5 py-1.5 rounded-md bg-[var(--accent-gold)] text-[var(--surface-amethyst)] hover:brightness-105 transition-all cursor-pointer"
+              >
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  changeTrack(1, undefined, isPlaying);
+                }}
+                aria-label="Next song"
+                className="p-1.5 rounded-md border border-[var(--accent-gold)]/40 text-[var(--text-on-dark)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors cursor-pointer"
+              >
+                <SkipForward className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <span className="text-[10px] text-[var(--accent-gold)]/80">
+              Tap card to return
+            </span>
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -187,14 +577,49 @@ function MarvelCardFlipModule() {
   const [quoteIndex, setQuoteIndex] = useState(0);
 
   const quotes = [
-    { text: "I could do this all day.", who: "Steve Rogers" },
-    { text: "I'm with you 'til the end of the line.", who: "Steve Rogers" },
+    { text: "I could do this all day.", who: "Steve Rogers | Marvel" },
+    { text: "Hello, brother.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "I am Iron Man.", who: "Tony Stark | Marvel" },
+    { text: "I volunteer as tribute!", who: "Katniss Everdeen | The Hunger Games" },
+    { text: "Part of the journey is the end.", who: "Tony Stark | Marvel" },
+    { text: "WICKED is good.", who: "WICKED | The Maze Runner" },
+    { text: "That's my secret, Cap. I'm always angry.", who: "Bruce Banner | Marvel" },
+    { text: "I was feeling epic.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "Genius, billionaire, playboy, philanthropist.", who: "Tony Stark | Marvel" },
+    { text: "May the odds be ever in your favor.", who: "Effie Trinket | The Hunger Games" },
+    { text: "I don't want to go.", who: "Peter Parker | Marvel" },
+    { text: "Dear diary...", who: "Elena Gilbert | The Vampire Diaries" },
+    { text: "I'm with you 'til the end of the line.", who: "Steve Rogers | Marvel" },
+    { text: "Remember who the real enemy is.", who: "Haymitch Abernathy | The Hunger Games" },
+    { text: "I love you 3000.", who: "Morgan Stark / Tony Stark | Marvel" },
+    { text: "Great. We're all bloody inspired.", who: "Newt | The Maze Runner" },
+    { text: "On your left.", who: "Sam Wilson | Marvel" },
+    { text: "You want a love that consumes you.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "Dormammu, I've come to bargain.", who: "Doctor Strange | Marvel" },
+    { text: "If we burn, you burn with us.", who: "Katniss Everdeen | The Hunger Games" },
     {
       text: "The price of freedom is high. It always has been. But it's a price I'm willing to pay.",
-      who: "Captain America",
+      who: "Captain America | Marvel",
     },
-    { text: "Compromise where you can. Where you can't, don't. Even if everyone is telling you to move, your job is to plant yourself like a tree, look them in the eye, and say, 'No, you move.'", who: "Sharon Carter on Steve Rogers" },
-    { text: "Avengers, assemble.", who: "Captain America" },
+    { text: "Because I love you.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "Whatever it takes.", who: "Avengers | Marvel" },
+    { text: "Fire is catching!", who: "Cinna | The Hunger Games" },
+    { text: "I'm not sorry that I'm in love with you.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "Remember. Survive. Run.", who: "The Maze Runner" },
+    { text: "We have a Hulk.", who: "Tony Stark | Marvel" },
+    { text: "I do believe in killing the messenger. Know why? Because it sends a message.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "I understood that reference.", who: "Steve Rogers | Marvel" },
+    { text: "Hope. It is the only thing stronger than fear.", who: "President Snow | The Hunger Games" },
+    { text: "Compromise where you can. Where you can't, don't. Even if everyone is telling you to move, your job is to plant yourself like a tree, look them in the eye, and say, 'No, you move.'", who: "Sharon Carter on Steve Rogers | Marvel" },
+    { text: "I'm selfish. I'm angry. I'm mean.", who: "Damon Salvatore | The Vampire Diaries" },
+    { text: "Language!", who: "Steve Rogers | Marvel" },
+    { text: "Nobody ever wins the Games.", who: "Haymitch Abernathy | The Hunger Games" },
+    { text: "I will always choose you.", who: "Elena Gilbert | The Vampire Diaries" },
+    { text: "Please, Tommy. Please.", who: "Newt | The Maze Runner" },
+    { text: "I can do this all day.", who: "Steve Rogers | Marvel" },
+    { text: "It's okay to love them both.", who: "Katherine Pierce | The Vampire Diaries" },
+    { text: "Avengers, assemble.", who: "Steve Rogers | Marvel" },
+    { text: "Stay alive.", who: "Peeta Mellark | The Hunger Games" },
   ];
 
   const handleFlip = () => {
@@ -234,8 +659,8 @@ function MarvelCardFlipModule() {
           </div>
 
           <div className="p-3 rounded-lg panel-inset flex items-center justify-between">
-            <span className="text-xs text-[var(--text-primary)]/80 font-serif italic">
-              &ldquo;I could do this all day.&rdquo;
+            <span className="text-xs text-[var(--text-primary)]/80 font-serif italic truncate">
+              &ldquo;{quotes[quoteIndex].text}&rdquo;
             </span>
             <RotateCw className="w-4 h-4 text-[var(--accent-gold)] group-hover:rotate-180 transition-transform duration-500 shrink-0 ml-2" />
           </div>
@@ -251,7 +676,7 @@ function MarvelCardFlipModule() {
           </div>
 
           <div className="text-center my-auto px-2">
-            <p className="font-serif italic text-base sm:text-lg text-[var(--text-primary)] leading-snug">
+            <p className="font-serif italic text-base sm:text-lg text-[var(--text-on-dark)] leading-snug">
               &ldquo;{quotes[quoteIndex].text}&rdquo;
             </p>
             <span className="block text-xs font-mono text-[var(--accent-gold)] mt-3">

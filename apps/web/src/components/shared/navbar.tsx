@@ -5,6 +5,7 @@ import { useView } from "@/context/view-context";
 import { FilterToggle } from "@/components/kokonutui/filter-toggle";
 import { Menu, X, Sparkles, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { SHOW_WRITTEN_WORD, SHOW_PHOTO_GALLERY } from "@/lib/feature-flags";
 
 export function Navbar() {
   const { isFiltered } = useView();
@@ -23,7 +24,15 @@ export function Navbar() {
           // Simple active link spy
           const sections = isFiltered
             ? ["about", "journey-tech", "projects", "skills", "competitions", "github", "resume", "contact"]
-            : ["about", "journey", "interests", "wall", "gallery", "blog", "contact"];
+            : [
+                "about",
+                "journey",
+                "interests",
+                "wall",
+                ...(SHOW_PHOTO_GALLERY ? ["gallery"] : []),
+                ...(SHOW_WRITTEN_WORD ? ["blog"] : []),
+                "contact",
+              ];
 
           for (const sectionId of [...sections].reverse()) {
             const el = document.getElementById(sectionId);
@@ -50,8 +59,8 @@ export function Navbar() {
     { label: "Journey", href: "#journey" },
     { label: "Interests", href: "#interests" },
     { label: "Notes Wall", href: "#wall" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Stories", href: "#blog" },
+    ...(SHOW_PHOTO_GALLERY ? [{ label: "Gallery", href: "#gallery" }] : []),
+    ...(SHOW_WRITTEN_WORD ? [{ label: "Stories", href: "#blog" }] : []),
     { label: "Connect", href: "#contact" },
   ];
 

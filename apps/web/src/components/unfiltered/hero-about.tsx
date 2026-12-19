@@ -191,15 +191,20 @@ export function UnfilteredAbout() {
             </p>
           ))}
 
-          {/* Pull-quote: Inset panel in Deep Plum */}
-          <div className="rounded-xl p-6 sm:p-8 mt-8 relative overflow-hidden bg-[var(--surface-plum)] border border-[var(--accent-secondary)]/35 shadow-md">
-            <span className="font-serif text-5xl text-[var(--accent-gold)] leading-none select-none block mb-2 opacity-90">
-              &ldquo;
-            </span>
-            <p className="italic font-serif text-lg sm:text-xl text-[var(--text-on-dark)] font-semibold -mt-3">
-              {about.quote}
-            </p>
-          </div>
+          {/* Pull-quote: Editorial closing statement in Deep Plum */}
+          <figure className="rounded-xl px-7 py-9 sm:px-12 sm:py-11 mt-10 relative overflow-hidden bg-[var(--surface-plum)] border border-[var(--accent-secondary)]/35 shadow-md text-center flex flex-col items-center justify-center">
+            <div className="flex flex-col items-center -translate-x-1 sm:-translate-x-2.5">
+              <blockquote className="max-w-2xl mx-auto font-serif italic text-xl sm:text-2xl leading-relaxed text-[var(--text-on-dark)] font-normal">
+                <span
+                  aria-hidden="true"
+                  className="font-serif not-italic text-3xl sm:text-4xl text-[var(--accent-gold)]/90 leading-none align-[-0.12em] mr-1.5 select-none"
+                >
+                  &ldquo;
+                </span>
+                {about.quote}
+              </blockquote>
+            </div>
+          </figure>
         </div>
       </div>
     </section>

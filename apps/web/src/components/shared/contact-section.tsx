@@ -10,6 +10,7 @@ import ConstellationField from "@/components/kokonutui/constellation-field";
 export function ContactSection() {
   const { isFiltered, sections } = useView();
   const contact = sections.contact;
+  const personalEmail = contact.unfilteredEmail || "samritha.s1106@gmail.com";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -87,11 +88,11 @@ export function ContactSection() {
               {!isFiltered ? (
                 <>
                   <a
-                    href={`mailto:${contact.email}`}
+                    href={`mailto:${personalEmail}`}
                     className="flex items-center gap-3 p-3 rounded-xl bg-[var(--bg-base)]/10 border border-[var(--accent-gold)]/25 hover:border-[var(--accent-gold)] transition-colors text-xs text-[var(--text-on-dark)] group"
                   >
                     <Mail className="w-4 h-4 text-[var(--accent-gold)] group-hover:scale-110 transition-all" />
-                    <span className="text-[var(--text-on-dark)] group-hover:text-[var(--accent-gold)] transition-colors">Email • {contact.email}</span>
+                    <span className="text-[var(--text-on-dark)] group-hover:text-[var(--accent-gold)] transition-colors">Email • {personalEmail}</span>
                   </a>
                   <a
                     href={contact.instagram}

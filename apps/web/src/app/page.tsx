@@ -8,6 +8,7 @@ import { Footer } from "@/components/shared/footer";
 import { BlogSection } from "@/components/shared/blog-section";
 import { PhotoGallery } from "@/components/shared/photo-gallery";
 import { ContactSection } from "@/components/shared/contact-section";
+import { SHOW_WRITTEN_WORD, SHOW_PHOTO_GALLERY } from "@/lib/feature-flags";
 
 // Unfiltered Components
 import { UnfilteredHero, UnfilteredAbout } from "@/components/unfiltered/hero-about";
@@ -63,10 +64,10 @@ export default function Home() {
               <WallSection />
 
               {/* 6. Photo Gallery (section-elevated with Skiper 49 Coverflow) */}
-              <PhotoGallery />
+              {SHOW_PHOTO_GALLERY && <PhotoGallery />}
 
               {/* 7. Personal Stories / Blog (section-base) */}
-              <BlogSection />
+              {SHOW_WRITTEN_WORD && <BlogSection />}
 
               {/* 8. Get in Touch (section-base) */}
               <ContactSection />

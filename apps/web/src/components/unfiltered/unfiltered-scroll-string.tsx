@@ -24,23 +24,23 @@ export function UnfilteredScrollStringWrapper({
     restDelta: 0.0005,
   });
 
-  // Ribbon starts at About, loops along margin, sweeps to middle, weaves through Journey, and concludes
+  // Ribbon frames the left margin beside About, stays clear of the quote card, sweeps smoothly to center, and concludes at Journey
   const ribbonPath = `
-    M 75 40
-    C 60 100, 115 150, 115 210
-    C 115 265, 50 275, 50 220
-    C 50 170, 95 180, 80 290
-    C 65 400, 95 510, 110 580
-    C 122 636, 50 660, 50 600
-    C 50 550, 95 565, 80 690
-    C 65 800, 95 930, 110 1000
-    C 122 1056, 50 1080, 50 1020
-    C 50 970, 95 985, 80 1120
-    C 70 1260, 240 1440, 500 1560
-    C 580 1660, 580 1800, 500 1920
-    C 420 2040, 420 2160, 500 2260
-    C 550 2310, 550 2370, 500 2370
-    C 460 2370, 470 2330, 500 2330
+    M 58 40
+    C 48 100, 82 150, 82 210
+    C 82 265, 38 275, 38 220
+    C 38 170, 72 180, 62 290
+    C 52 400, 72 510, 80 580
+    C 86 636, 38 660, 38 600
+    C 38 550, 72 565, 62 690
+    C 52 800, 72 930, 80 1000
+    C 86 1056, 38 1080, 38 1020
+    C 38 970, 72 985, 62 1140
+    C 54 1320, 220 1500, 500 1620
+    C 575 1710, 575 1840, 500 1950
+    C 425 2060, 425 2170, 500 2265
+    C 548 2312, 548 2370, 500 2370
+    C 462 2370, 472 2332, 500 2332
   `;
 
   return (
