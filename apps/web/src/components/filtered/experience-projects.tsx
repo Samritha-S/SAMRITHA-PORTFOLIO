@@ -19,66 +19,66 @@ interface ProjectItem {
 
 const projects: ProjectItem[] = [
   {
-    id: "stadiumpulse",
-    title: "StadiumPulse",
+    id: "khata",
+    title: "KHATA",
     category: "GenAI & Web",
     description:
-      "For PromptWars Virtual (Google for Developers x H2S). GenAI crowd safety and stadium operations system. Stack: Gemini 2.5 Flash, FastAPI, three role-based frontend portals, deployed on Vercel. Vercel serverless is stateless, so a deterministic simulation was used as the workaround.",
-    tags: ["Gemini 2.5 Flash", "FastAPI", "Vercel", "Deterministic Simulation"],
-    award: "PromptWars Virtual",
+      "Voice-first operational memory and Bahi-Khata business ledger for neighbourhood Indian kirana retailers. Turns everyday speech across English, Hindi, and regional code-mixing into structured credit, commitment, missed-demand, delivery, and stock records gated behind explicit Parchi confirmation slips.",
+    tags: ["Python", "JavaScript", "Voice AI", "Docker", "Vercel"],
+    repoUrl: "https://github.com/Samritha-S/build-for-bharat-voice",
+    demoUrl: "https://build-for-bharat-voice-backend.vercel.app",
+  },
+  {
+    id: "saans",
+    title: "Saans",
+    category: "GenAI & Web",
+    description:
+      "Full-stack GenAI PWA helping families plan their day around severe winter smog and urban air pollution — combining local air quality, low-emission routines, indoor air hacks, and privacy-first neighbourhood totals in a modular React + FastAPI monorepo with versioned prompts.",
+    tags: ["React", "Vite", "TypeScript", "FastAPI", "Docker"],
+    repoUrl: "https://github.com/Samritha-S/saans",
+    demoUrl: "https://saans-murex.vercel.app",
+  },
+  {
+    id: "rippleguard",
+    title: "RippleGuard",
+    category: "Data & ML",
+    description:
+      "Explainable open-source dependency-risk intelligence and blast-radius simulator (UN SDG 9). Maps, scores, and simulates compromise propagation across npm and PyPI dependency graphs to highlight high-impact supply-chain risk.",
+    tags: ["Python", "Graph Intelligence", "Supply Chain", "Risk Scoring"],
+    repoUrl: "https://github.com/Samritha-S/RIPPLEGUARD",
+    award: "UN SDG 9",
+  },
+  {
+    id: "flawscope",
+    title: "FlawScope",
+    category: "Data & ML",
+    description:
+      "Speech analytics and temporal flaw grounding prototype that compares spoken deliveries against reference deliveries for objective, acoustically grounded oral performance feedback in an interactive Streamlit app.",
+    tags: ["Python", "Streamlit", "Speech Analytics", "Audio"],
+    repoUrl: "https://github.com/Samritha-S/FLAWSCOPE",
+    demoUrl: "https://flawscope.streamlit.app/",
   },
   {
     id: "utsav-planner",
     title: "Utsav Planner",
     category: "GenAI & Web",
     description:
-      "Hack2skill PromptWars challenge: GenAI planning assistant for weddings, birthdays and community events/festivals, with an Indian angle. Web application built in Antigravity. Generates budgets, timelines, vendor checklists and personalized ideas. Build: engines, Gemini ideas layer, API, frontend, README, CI. Live Gemini test passed, CI green, multi-screen UI redesign done.",
-    tags: ["Antigravity", "Gemini", "Next.js", "React", "FastAPI", "CI/CD"],
+      "AI-powered event planning assistant for Indian celebrations and community gatherings, built for Hack2skill PromptWars with FastAPI, Google Gemini 2.5 Flash, and an automated GitHub Actions CI pipeline.",
+    tags: ["Python", "FastAPI", "Gemini 2.5 Flash", "JavaScript", "CI/CD"],
     repoUrl: "https://github.com/Samritha-S/UTSAV",
-    award: "Hack2skill PromptWars",
+    demoUrl: "https://utsav-phi-self.vercel.app",
+    award: "PromptWars Hackathon",
   },
   {
-    id: "imprint",
-    title: "Imprint",
+    id: "stadiumpulse",
+    title: "StadiumPulse",
     category: "GenAI & Web",
     description:
-      "Carbon footprint awareness web app for a separate hackathon, built using Antigravity. Bill/receipt OCR and hyperlocal leaderboards.",
-    tags: ["Antigravity", "OCR", "Leaderboards", "Web App"],
-  },
-  {
-    id: "sona-powerpredict",
-    title: "Sona PowerPredict",
-    category: "Data & ML",
-    description:
-      "IPL powerplay score prediction competition entry, team 'Byte Bouncers'. Python MyModel class iterated through versions v4 to v11. Constraints: zero hardcoded values, runtime under 10 to 20 seconds, memory under 512 MB (Docker), fully vectorized pandas/numpy. Techniques: era-decay weighting, percentile-based venue/team routing (highway/trap venue detection), five-tier wicket-bracket scoring, player intent signals from delivery data, one unified _norm() string normalization function to prevent key-matching failures.",
-    tags: ["Python", "Pandas", "NumPy", "Docker", "Vectorized ML"],
-    award: "Team Byte Bouncers",
-  },
-  {
-    id: "abtalks-redesign",
-    title: "ABTalks Redesign",
-    category: "GenAI & Web",
-    description:
-      "ABTalks Vicodathon: Built solo with Antigravity + Vite/React/Tailwind. Redesigned the ABTalks platform across three mobile-first screens.",
-    tags: ["Antigravity", "Vite", "React", "Tailwind CSS", "Vicodathon Solo"],
-    award: "Vicodathon",
-  },
-  {
-    id: "ieee-hb26",
-    title: "IEEE CS Hack Battle (HB-26)",
-    category: "Data & ML",
-    description:
-      "36-hour hackathon, team of 4. Track 3: Developer Tooling, subtrack Codebase Intelligence & Navigation. Samritha took the Ingestion & Chunking role. The team used open source libraries and frameworks rather than building everything from scratch.",
-    tags: ["Ingestion & Chunking", "Developer Tooling", "36-Hour Hackathon"],
-    award: "HB-26 Participant",
-  },
-  {
-    id: "libre-portal",
-    title: "Libre (Smart Library Portal)",
-    category: "Strategy & Design",
-    description:
-      "Smart Library Book Availability Portal (design stage). Students search books by title/author/subject and see availability; librarians update records. Four access levels (student, librarian, head librarian, super admin); students pre-imported from the college database and log in with registration id. QR-based issue with student photo and details on the librarian screen; edition grouping with total availability; per-copy status; shelf location and reference-only flag; bulk CSV import with ISBN auto-fill. Fines count working days (Mon to Sat) with holidays set by the head librarian; warning notice and appeal before any letter to the HOD. Note: Design and research only; not built or deployed.",
-    tags: ["Design & Research Only", "RBAC", "QR Issue", "System Design"],
+      "AI-assisted crowd safety intelligence system for FIFA World Cup 2026 stadium operations, modeling concourse, gate, and access-route capacities to support crowd-crush prevention and live operational awareness.",
+    tags: ["Python", "JavaScript", "Crowd Safety", "Vercel"],
+    repoUrl: "https://github.com/Samritha-S/STADIUMPULSE",
+    demoUrl: "https://stadiumpulse-eight.vercel.app",
+    award: "PromptWars Virtual",
   },
 ];
 
@@ -120,7 +120,7 @@ export function ExperienceProjects() {
     }
   }, [liveContent.projects]);
 
-  const categories = ["All", "GenAI & Web", "Data & ML", "Strategy & Design"];
+  const categories = ["All", "GenAI & Web", "Data & ML"];
 
   const filteredProjects =
     filter === "All"
