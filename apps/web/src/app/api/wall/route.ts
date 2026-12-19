@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkBotId } from "botid/server";
 import { supabase } from "@/lib/supabase";
 import { readContentStore, writeContentStore } from "@/lib/data-store";
 
@@ -34,6 +35,11 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return NextResponse.json({ error: "Access denied" }, { status: 403 });
+  }
+
   try {
     const body = await req.json();
     const { name, message, honeypot } = body;

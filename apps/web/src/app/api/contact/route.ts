@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkBotId } from "botid/server";
 import { supabase } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return NextResponse.json({ error: "Access denied" }, { status: 403 });
+  }
+
   try {
     const body = await req.json();
     const name = String(body?.name ?? "").trim().slice(0, 100);
