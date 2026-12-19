@@ -154,13 +154,25 @@ function MusicModule() {
   const changeTrack = useCallback(
     (delta: number, autoPlay?: boolean, fromTransition = false) => {
       cancelFade();
+      const wantPlay = autoPlay ?? isPlaying;
       isTransitionFadeRef.current = fromTransition;
-      setTrackIndex((prev) => (prev + delta + tracks.length) % tracks.length);
+      setTrackIndex((prev) => {
+        const step = delta >= 0 ? 1 : -1;
+        let next = (prev + delta + tracks.length) % tracks.length;
+        if (wantPlay && tracks.some((t) => Boolean(t.previewUrl))) {
+          let attempts = 0;
+          while (!tracks[next]?.previewUrl && attempts < tracks.length) {
+            next = (next + step + tracks.length) % tracks.length;
+            attempts += 1;
+          }
+        }
+        return next;
+      });
       setScrubPosition(0);
       setStatusNote(null);
-      shouldAutoPlayRef.current = autoPlay ?? isPlaying;
+      shouldAutoPlayRef.current = wantPlay;
     },
-    [tracks.length, isPlaying, cancelFade]
+    [tracks, isPlaying, cancelFade]
   );
 
   useEffect(() => {
@@ -278,6 +290,7 @@ function MusicModule() {
       {/* Persistent audio element outside the 3D faces so flipping never interrupts playback */}
       <audio
         ref={audioRef}
+        src={currentTrack?.previewUrl || undefined}
         preload="metadata"
         onTimeUpdate={(e) => {
           const el = e.currentTarget;
@@ -302,7 +315,7 @@ function MusicModule() {
         <div className="absolute inset-0 backface-hidden rounded-lg p-6 bg-[var(--bg-base)] border-l-4 border-l-[var(--accent-secondary)] border-y border-r border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2 text-[var(--accent-secondary)]">
+              <div className="flex items-center gap-2 text-[var(--surface-plum)]">
                 <Music className="w-5 h-5" />
                 <span className="text-xs uppercase tracking-wider font-semibold font-mono">
                   Track Audio Dock
@@ -403,7 +416,7 @@ function MusicModule() {
                   togglePlay();
                 }}
                 aria-label={isPlaying ? "Pause song" : "Play song"}
-                className="px-3 py-1.5 rounded-md bg-[var(--accent-secondary)] text-[var(--text-on-dark)] hover:brightness-110 transition-all cursor-pointer flex items-center gap-1"
+                className="px-3 py-1.5 rounded-md bg-[var(--surface-plum)] text-[var(--text-on-dark)] hover:brightness-110 transition-all cursor-pointer flex items-center gap-1"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
@@ -577,7 +590,7 @@ function MarvelCardFlipModule() {
   const [quoteIndex, setQuoteIndex] = useState(0);
 
   const quotes = [
-    { text: "I could do this all day.", who: "Steve Rogers | Marvel" },
+    { text: "I can do this all day.", who: "Steve Rogers | Marvel" },
     { text: "Hello, brother.", who: "Damon Salvatore | The Vampire Diaries" },
     { text: "I am Iron Man.", who: "Tony Stark | Marvel" },
     { text: "I volunteer as tribute!", who: "Katniss Everdeen | The Hunger Games" },
@@ -616,11 +629,78 @@ function MarvelCardFlipModule() {
     { text: "Nobody ever wins the Games.", who: "Haymitch Abernathy | The Hunger Games" },
     { text: "I will always choose you.", who: "Elena Gilbert | The Vampire Diaries" },
     { text: "Please, Tommy. Please.", who: "Newt | The Maze Runner" },
-    { text: "I can do this all day.", who: "Steve Rogers | Marvel" },
     { text: "It's okay to love them both.", who: "Katherine Pierce | The Vampire Diaries" },
     { text: "Avengers, assemble.", who: "Steve Rogers | Marvel" },
     { text: "Stay alive.", who: "Peeta Mellark | The Hunger Games" },
   ];
+
+  const getCharacterBadgeClasses = (character: string): string => {
+    const key = character.toLowerCase();
+    if (key.includes("steve rogers") || key.includes("captain america")) {
+      return "bg-blue-600/15 text-blue-800 border-blue-600/35";
+    }
+    if (key.includes("damon salvatore")) {
+      return "bg-zinc-900/15 text-zinc-900 border-zinc-800/40";
+    }
+    if (key.includes("tony stark")) {
+      return "bg-red-700/15 text-red-800 border-red-700/35";
+    }
+    if (key.includes("bruce banner")) {
+      return "bg-emerald-700/15 text-emerald-800 border-emerald-700/35";
+    }
+    if (key.includes("sam wilson")) {
+      return "bg-sky-700/15 text-sky-800 border-sky-700/35";
+    }
+    if (key.includes("peter parker")) {
+      return "bg-rose-600/15 text-rose-800 border-rose-600/35";
+    }
+    if (key.includes("doctor strange")) {
+      return "bg-violet-700/15 text-violet-800 border-violet-700/35";
+    }
+    if (key.includes("avengers")) {
+      return "bg-indigo-700/15 text-indigo-800 border-indigo-700/35";
+    }
+    if (key.includes("elena gilbert")) {
+      return "bg-rose-900/15 text-rose-900 border-rose-800/35";
+    }
+    if (key.includes("katherine pierce")) {
+      return "bg-red-900/15 text-red-900 border-red-900/40";
+    }
+    if (key.includes("katniss everdeen")) {
+      return "bg-orange-600/15 text-orange-800 border-orange-600/35";
+    }
+    if (key.includes("effie trinket")) {
+      return "bg-fuchsia-700/15 text-fuchsia-800 border-fuchsia-700/35";
+    }
+    if (key.includes("haymitch abernathy")) {
+      return "bg-amber-700/15 text-amber-900 border-amber-700/35";
+    }
+    if (key.includes("cinna")) {
+      return "bg-yellow-700/15 text-yellow-900 border-yellow-700/40";
+    }
+    if (key.includes("president snow")) {
+      return "bg-slate-600/15 text-slate-800 border-slate-500/40";
+    }
+    if (key.includes("peeta mellark")) {
+      return "bg-amber-600/15 text-amber-800 border-amber-600/35";
+    }
+    if (key.includes("newt")) {
+      return "bg-lime-800/15 text-lime-900 border-lime-800/35";
+    }
+    if (key.includes("wicked")) {
+      return "bg-cyan-800/15 text-cyan-900 border-cyan-700/35";
+    }
+    return "bg-stone-700/15 text-stone-800 border-stone-600/35";
+  };
+
+  const currentQuote = quotes[quoteIndex];
+  const currentCharacter = (
+    currentQuote.who.includes("|")
+      ? currentQuote.who.split("|")[0].trim()
+      : currentQuote.who.trim()
+  );
+  const currentCharacterLabel = currentCharacter.toUpperCase();
+  const characterBadgeClasses = getCharacterBadgeClasses(currentCharacter);
 
   const handleFlip = () => {
     if (isFlipped) {
@@ -642,25 +722,25 @@ function MarvelCardFlipModule() {
         {/* FRONT FACE */}
         <div className="absolute inset-0 backface-hidden rounded-xl p-6 bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/70 transition-colors flex flex-col justify-between shadow-sm">
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs uppercase tracking-wider font-semibold text-[var(--accent-secondary)]">
-                Cinema & Lore
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <span className="text-xs uppercase tracking-wider font-semibold text-[var(--surface-plum)]/80 shrink-0">
+                Cinema &amp; Lore
               </span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded font-mono bg-blue-500/20 text-blue-300 border border-blue-400/40 font-bold flex items-center gap-1">
-                <span>★</span> CAPTAIN AMERICA
+              <span className={`text-[10px] px-2.5 py-0.5 rounded font-mono border font-bold flex items-center gap-1 truncate max-w-[60%] transition-colors ${characterBadgeClasses}`}>
+                <span>★</span> <span className="truncate">{currentCharacterLabel}</span>
               </span>
             </div>
             <h3 className="font-serif text-xl font-medium text-[var(--text-primary)] mb-2">
               Quoting Movies By Heart
             </h3>
             <p className="text-xs text-[var(--text-primary)]/75 leading-relaxed">
-              Stories of courage, quiet loyalty, and the stubborn kid from Brooklyn who refuses to stay down.
+              Iconic lines I can recite by heart — from Avengers and Mystic Falls to Panem and the Glade.
             </p>
           </div>
 
           <div className="p-3 rounded-lg panel-inset flex items-center justify-between">
             <span className="text-xs text-[var(--text-primary)]/80 font-serif italic truncate">
-              &ldquo;{quotes[quoteIndex].text}&rdquo;
+              &ldquo;{currentQuote.text}&rdquo;
             </span>
             <RotateCw className="w-4 h-4 text-[var(--accent-gold)] group-hover:rotate-180 transition-transform duration-500 shrink-0 ml-2" />
           </div>
@@ -668,19 +748,19 @@ function MarvelCardFlipModule() {
 
         {/* BACK FACE (180deg flipped) */}
         <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-xl p-6 bg-[var(--surface-amethyst)] border-2 border-[var(--accent-gold)]/60 flex flex-col justify-between shadow-md">
-          <div className="flex justify-between items-center text-[10px] font-mono text-[var(--accent-gold)]">
-            <span className="flex items-center gap-1">
-              <span>★</span> STEVE ROGERS
+          <div className="flex justify-between items-center gap-2 text-[10px] font-mono text-[var(--accent-gold)]">
+            <span className="flex items-center gap-1 truncate">
+              <span>★</span> <span className="truncate">{currentCharacterLabel}</span>
             </span>
-            <span>{quoteIndex + 1}/{quotes.length}</span>
+            <span className="shrink-0">{quoteIndex + 1}/{quotes.length}</span>
           </div>
 
           <div className="text-center my-auto px-2">
             <p className="font-serif italic text-base sm:text-lg text-[var(--text-on-dark)] leading-snug">
-              &ldquo;{quotes[quoteIndex].text}&rdquo;
+              &ldquo;{currentQuote.text}&rdquo;
             </p>
             <span className="block text-xs font-mono text-[var(--accent-gold)] mt-3">
-              — {quotes[quoteIndex].who}
+              — {currentQuote.who}
             </span>
           </div>
 

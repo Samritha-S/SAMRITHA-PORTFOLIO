@@ -180,7 +180,7 @@ const projects: ProjectItem[] = [
       "This dual-mode interactive personal archive and technical portfolio monorepo built with Next.js, React, TypeScript, Tailwind CSS, and Supabase.",
     tags: ["TypeScript", "Next.js", "Tailwind CSS", "Supabase"],
     repoUrl: "https://github.com/Samritha-S/SAMRITHA-PORTFOLIO",
-    demoUrl: "https://samritha-portfolio-web.vercel.app",
+    demoUrl: "https://samritha-s.vercel.app",
   },
 ];
 

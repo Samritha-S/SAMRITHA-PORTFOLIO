@@ -55,22 +55,21 @@ function pickBestMatch(results: ItunesResult[], seed: TrackSeed): ItunesResult |
   return artistMatch ?? withPreview[0];
 }
 
+async function searchItunes(term: string): Promise<ItunesResult[]> {
+  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=5`;
+  const res = await fetch(url, { next: { revalidate: 86400 } });
+  if (!res.ok) return [];
+  const json = (await res.json()) as { results?: ItunesResult[] };
+  return Array.isArray(json.results) ? json.results : [];
+}
+
 export async function GET() {
   const settled = await Promise.allSettled(
     TRACK_SEEDS.map(async (seed) => {
-      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(seed.query)}&media=music&entity=song&limit=5`;
-      const res = await fetch(url, { next: { revalidate: 86400 } });
-      if (!res.ok) {
-        return {
-          id: seed.id,
-          title: seed.title,
-          artist: seed.artist,
-          previewUrl: null as string | null,
-          artworkUrl: null as string | null,
-        };
+      let best = pickBestMatch(await searchItunes(seed.query), seed);
+      if (!best?.previewUrl && seed.title.toLowerCase() === "amsham") {
+        best = pickBestMatch(await searchItunes(seed.title), seed);
       }
-      const json = (await res.json()) as { results?: ItunesResult[] };
-      const best = pickBestMatch(Array.isArray(json.results) ? json.results : [], seed);
       return {
         id: seed.id,
         title: seed.title,

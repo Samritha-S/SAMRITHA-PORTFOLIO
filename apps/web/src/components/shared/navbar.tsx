@@ -5,7 +5,8 @@ import { useView } from "@/context/view-context";
 import { FilterToggle } from "@/components/kokonutui/filter-toggle";
 import { Menu, X, Sparkles, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { SHOW_WRITTEN_WORD, SHOW_PHOTO_GALLERY } from "@/lib/feature-flags";
+// Temporarily taken down from the site UI — uncomment to restore:
+// import { SHOW_WRITTEN_WORD, SHOW_PHOTO_GALLERY } from "@/lib/feature-flags";
 
 export function Navbar() {
   const { isFiltered } = useView();
@@ -29,8 +30,9 @@ export function Navbar() {
                 "journey",
                 "interests",
                 "wall",
-                ...(SHOW_PHOTO_GALLERY ? ["gallery"] : []),
-                ...(SHOW_WRITTEN_WORD ? ["blog"] : []),
+                // Temporarily taken down from the site UI — uncomment to restore:
+                // ...(SHOW_PHOTO_GALLERY ? ["gallery"] : []),
+                // ...(SHOW_WRITTEN_WORD ? ["blog"] : []),
                 "contact",
               ];
 
@@ -59,8 +61,9 @@ export function Navbar() {
     { label: "Journey", href: "#journey" },
     { label: "Interests", href: "#interests" },
     { label: "Notes Wall", href: "#wall" },
-    ...(SHOW_PHOTO_GALLERY ? [{ label: "Gallery", href: "#gallery" }] : []),
-    ...(SHOW_WRITTEN_WORD ? [{ label: "Stories", href: "#blog" }] : []),
+    // Temporarily taken down from the site UI — uncomment to restore:
+    // ...(SHOW_PHOTO_GALLERY ? [{ label: "Gallery", href: "#gallery" }] : []),
+    // ...(SHOW_WRITTEN_WORD ? [{ label: "Stories", href: "#blog" }] : []),
     { label: "Connect", href: "#contact" },
   ];
 

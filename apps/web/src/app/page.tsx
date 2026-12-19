@@ -5,10 +5,11 @@ import { useView } from "@/context/view-context";
 import { motion, AnimatePresence } from "motion/react";
 import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
-import { BlogSection } from "@/components/shared/blog-section";
-import { PhotoGallery } from "@/components/shared/photo-gallery";
+// Temporarily taken down from the site UI — uncomment to restore:
+// import { BlogSection } from "@/components/shared/blog-section";
+// import { PhotoGallery } from "@/components/shared/photo-gallery";
 import { ContactSection } from "@/components/shared/contact-section";
-import { SHOW_WRITTEN_WORD, SHOW_PHOTO_GALLERY } from "@/lib/feature-flags";
+// import { SHOW_WRITTEN_WORD, SHOW_PHOTO_GALLERY } from "@/lib/feature-flags";
 
 // Unfiltered Components
 import { UnfilteredHero, UnfilteredAbout } from "@/components/unfiltered/hero-about";
@@ -63,11 +64,12 @@ export default function Home() {
               {/* 5. Wall / Post a Note (section-base with organic staggered pinboard) */}
               <WallSection />
 
+              {/* Temporarily taken down from the site UI — uncomment to restore: */}
               {/* 6. Photo Gallery (section-elevated with Skiper 49 Coverflow) */}
-              {SHOW_PHOTO_GALLERY && <PhotoGallery />}
+              {/* {SHOW_PHOTO_GALLERY && <PhotoGallery />} */}
 
               {/* 7. Personal Stories / Blog (section-base) */}
-              {SHOW_WRITTEN_WORD && <BlogSection />}
+              {/* {SHOW_WRITTEN_WORD && <BlogSection />} */}
 
               {/* 8. Get in Touch (section-base) */}
               <ContactSection />
