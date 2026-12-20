@@ -12,10 +12,25 @@ function cleanEnv(value: string | undefined): string {
   return (value ?? "").trim().replace(/^["']|["']$/g, "");
 }
 
+function normalizeSupabaseOrigin(raw: string): string {
+  if (!raw || raw.includes("placeholder.supabase.co")) return "";
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return "";
+    }
+    // Strip any stray path/trailing segments (e.g. /rest/v1) that cause PGRST125.
+    return parsed.origin;
+  } catch {
+    return "";
+  }
+}
+
 function resolveEnv() {
   const srvUrl = cleanEnv(process.env.SUPABASE_URL);
   const pubUrl = cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL);
-  const url = srvUrl || pubUrl;
+  const rawUrl = srvUrl || pubUrl;
+  const url = normalizeSupabaseOrigin(rawUrl);
   const urlSource: SupabaseAdminDiagnostics["urlSource"] = srvUrl
     ? "SUPABASE_URL"
     : pubUrl
@@ -26,10 +41,7 @@ function resolveEnv() {
   // Never fall back to legacy `service_role` JWT keys.
   const secretKey = cleanEnv(process.env.SUPABASE_SECRET_KEY);
 
-  const validUrl =
-    Boolean(url) &&
-    !url.includes("placeholder.supabase.co") &&
-    /^https?:\/\//i.test(url);
+  const validUrl = Boolean(url);
 
   let keyFormat: SupabaseAdminDiagnostics["keyFormat"] = "missing";
   if (secretKey) {
