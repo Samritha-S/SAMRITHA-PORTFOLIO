@@ -24,5 +24,5 @@ create index if not exists idx_visitor_events_visitor_hash
   on public.visitor_events (visitor_hash);
 
 -- Strictly private: RLS enabled with NO public policies.
--- Only the server-side SUPABASE_SERVICE_KEY can read or write rows.
+-- Only the server-side SUPABASE_SECRET_KEY (`sb_secret_...`) can read or write rows.
 alter table public.visitor_events enable row level security;

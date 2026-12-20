@@ -43,6 +43,14 @@ interface VisitorsResponse {
   configured: boolean;
   tableMissing: boolean;
   error?: string;
+  errorCode?: string;
+  diagnostics?: {
+    hasUrl: boolean;
+    urlSource: string | null;
+    hasSecretKey: boolean;
+    keySource: string | null;
+    keyFormat: string;
+  };
   summary: {
     totalVisits: number;
     uniqueVisitors: number;
@@ -87,11 +95,13 @@ export function VisitorsDashboard() {
   const [data, setData] = useState<VisitorsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorMeta, setErrorMeta] = useState<string | null>(null);
 
   const loadData = useCallback(
     async (selectedRange: RangeKey) => {
       setLoading(true);
       setError(null);
+      setErrorMeta(null);
       try {
         const res = await fetch(`/api/admin/visitors?range=${selectedRange}`, {
           cache: "no-store",
@@ -103,6 +113,11 @@ export function VisitorsDashboard() {
         const json = (await res.json()) as VisitorsResponse;
         if (!res.ok) {
           setError(json.error || "Failed to load analytics.");
+          if (json.diagnostics) {
+            setErrorMeta(
+              `code=${json.errorCode ?? "error"} · url=${json.diagnostics.urlSource ?? "missing"} · key=${json.diagnostics.keySource ?? "missing"} (${json.diagnostics.keyFormat})`
+            );
+          }
           return;
         }
         setData(json);
@@ -128,9 +143,15 @@ export function VisitorsDashboard() {
         if (!active) return;
         if (!res.ok) {
           setError(json.error || "Failed to load analytics.");
+          if (json.diagnostics) {
+            setErrorMeta(
+              `code=${json.errorCode ?? "error"} · url=${json.diagnostics.urlSource ?? "missing"} · key=${json.diagnostics.keySource ?? "missing"} (${json.diagnostics.keyFormat})`
+            );
+          }
           return;
         }
         setError(null);
+        setErrorMeta(null);
         setData(json);
       })
       .catch(() => {
@@ -233,15 +254,18 @@ export function VisitorsDashboard() {
           <div className="rounded-xl border border-amber-400/40 bg-amber-950/25 p-5 space-y-2">
             <div className="flex items-center gap-2 text-amber-300 text-sm font-semibold">
               <ShieldAlert className="w-4 h-4" />
-              {!data.configured
-                ? "Supabase Service Key Not Configured"
-                : "Database Table Not Created Yet"}
+              {!data.configured ? (
+                "Supabase Secret Key Not Configured"
+              ) : (
+                "Database Table Not Created Yet"
+              )}
             </div>
             <p className="text-xs text-amber-100/80 leading-relaxed">
               {!data.configured ? (
                 <>
-                  Set <code className="font-mono text-amber-200">SUPABASE_SERVICE_KEY</code> (and{" "}
-                  <code className="font-mono text-amber-200">ADMIN_PASSWORD</code>) in your local{" "}
+                  Set <code className="font-mono text-amber-200">SUPABASE_SECRET_KEY</code> (your
+                  modern <code className="font-mono text-amber-200">sb_secret_...</code> key) and{" "}
+                  <code className="font-mono text-amber-200">ADMIN_PASSWORD</code> in your local{" "}
                   <code className="font-mono text-amber-200">apps/web/.env.local</code> and Vercel
                   Environment Variables to enable storage and reading.
                 </>
@@ -260,9 +284,12 @@ export function VisitorsDashboard() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-400/40 bg-red-950/35 px-4 py-3 text-xs text-red-200"
+            className="rounded-xl border border-red-400/40 bg-red-950/35 px-4 py-3 text-xs text-red-200 space-y-1"
           >
-            {error}
+            <p>{error}</p>
+            {errorMeta && (
+              <p className="font-mono text-[11px] text-red-200/75">{errorMeta}</p>
+            )}
           </div>
         )}
 

@@ -75,6 +75,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (error) {
+      console.error("[track] Supabase insert failed:", {
+        code: error.code,
+        message: error.message,
+      });
       return NextResponse.json(
         { ok: true, stored: false, reason: "db_error" },
         { headers: { "Cache-Control": "no-store" } }
@@ -85,7 +89,10 @@ export async function POST(req: NextRequest) {
       { ok: true, stored: true },
       { headers: { "Cache-Control": "no-store" } }
     );
-  } catch {
+  } catch (err) {
+    console.error("[track] Unexpected Supabase insert error:", {
+      message: err instanceof Error ? err.message : "Unknown exception",
+    });
     return NextResponse.json(
       { ok: true, stored: false, reason: "db_error" },
       { headers: { "Cache-Control": "no-store" } }

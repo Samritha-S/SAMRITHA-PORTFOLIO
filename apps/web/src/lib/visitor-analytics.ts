@@ -136,7 +136,7 @@ export function computeVisitorHash(ip: string | null, ua: string | null): string
     process.env.ADMIN_SESSION_SECRET ||
     process.env.ADMIN_PASSWORD ||
     process.env.STUDIO_PASSWORD ||
-    process.env.SUPABASE_SERVICE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
     "local-fallback-analytics-salt";
 
   return createHmac("sha256", secret)
