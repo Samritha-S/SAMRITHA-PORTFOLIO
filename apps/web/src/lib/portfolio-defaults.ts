@@ -151,13 +151,30 @@ export const DEFAULT_SECTIONS: PortfolioSections = {
       "Machine Learning (ML)",
     ],
     groups: [
-      { category: "Languages", items: ["Java", "Python", "C", "JavaScript", "TypeScript"] },
-      { category: "Frontend", items: ["React", "Next.js", "React Native", "Redux Toolkit", "Tailwind CSS"] },
-      { category: "Backend", items: ["Node.js", "Express", "Fastify", "FastAPI"] },
-      { category: "Databases & Infra", items: ["PostgreSQL", "MongoDB", "AWS S3", "Pinecone"] },
-      { category: "AI & CV", items: ["GPT APIs", "Claude", "CLIP", "OpenCV", "FFmpeg"] },
-      { category: "Tools", items: ["Git", "GitHub", "VS Code", "REST APIs", "WebSockets"] },
-      { category: "Also", items: ["Antigravity", "Vite"] },
+      {
+        category: "Languages",
+        items: ["Python", "TypeScript", "JavaScript", "Java", "C", "Dart", "SQL / PL/pgSQL", "HTML / CSS"],
+      },
+      {
+        category: "Frontend & Mobile",
+        items: ["Next.js", "React", "Tailwind CSS", "Vite", "Flutter", "Streamlit", "Motion", "Tkinter"],
+      },
+      {
+        category: "Backend & APIs",
+        items: ["FastAPI", "Node.js", "Next.js API Routes", "REST APIs"],
+      },
+      {
+        category: "AI & Data",
+        items: ["Google Gemini API", "pandas", "NumPy", "Voice AI", "Speech Analytics", "OCR"],
+      },
+      {
+        category: "Databases & Cloud",
+        items: ["Supabase", "PostgreSQL", "SQLite", "Docker", "Vercel", "Google Cloud Run", "Cloudinary"],
+      },
+      {
+        category: "Tools & Workflow",
+        items: ["Git", "GitHub", "GitHub Actions", "Google Antigravity", "pnpm", "VS Code"],
+      },
     ],
     courseworkTitle: "Current Coursework (Semester 4)",
     coursework: [

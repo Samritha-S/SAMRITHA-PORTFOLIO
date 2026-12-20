@@ -9,10 +9,15 @@ import { useView } from "@/context/view-context";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Languages: Code,
+  "Frontend & Mobile": Sparkles,
   Frontend: Sparkles,
+  "Backend & APIs": Terminal,
   Backend: Terminal,
+  "Databases & Cloud": Database,
   "Databases & Infra": Database,
+  "AI & Data": Cpu,
   "AI & CV": Cpu,
+  "Tools & Workflow": Wrench,
   Tools: Wrench,
   Also: Layers,
 };
