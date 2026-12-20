@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import {
   Music,
   Compass,
@@ -902,21 +902,21 @@ function PoetryModule() {
         Capturing the fleeting emotions, thoughts, and unspoken beauty of ordinary afternoons.
       </p>
 
-      <div className="p-4 rounded-md panel-inset min-h-[75px] flex items-center justify-center text-center">
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={verseIdx}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            className="font-serif italic text-sm text-[var(--text-primary)]"
-          >
+      <div className="p-4 rounded-md panel-inset min-h-[75px] flex items-center justify-center text-center perspective-1000 overflow-hidden">
+        <motion.div
+          key={verseIdx}
+          initial={{ opacity: 0, rotateY: -28, x: 16 }}
+          animate={{ opacity: 1, rotateY: 0, x: 0 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: "left center" }}
+        >
+          <p className="font-serif italic text-sm text-[var(--text-primary)]">
             &ldquo;{verses[verseIdx]}&rdquo;
-          </motion.p>
-        </AnimatePresence>
+          </p>
+        </motion.div>
       </div>
       <p className="text-center text-[11px] text-[var(--accent-gold)] font-medium mt-3">
-        Tap to turn the page
+        Tap to turn the page · {verseIdx + 1}/{verses.length}
       </p>
     </div>
   );

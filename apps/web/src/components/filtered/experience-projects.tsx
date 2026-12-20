@@ -36,7 +36,7 @@ const projects: ProjectItem[] = [
       "Voice-first operational memory and Bahi-Khata business ledger for neighbourhood Indian kirana retailers. Turns everyday speech across English, Hindi, and regional code-mixing into structured credit, commitment, missed-demand, delivery, and stock records gated behind explicit Parchi confirmation slips.",
     tags: ["Python", "JavaScript", "Voice AI", "Docker", "Vercel"],
     repoUrl: "https://github.com/Samritha-S/build-for-bharat-voice",
-    demoUrl: "https://build-for-bharat-voice-backend.vercel.app",
+    demoUrl: "https://voice-khata-one.vercel.app",
     featured: true,
   },
   {
