@@ -1,97 +1,241 @@
-# Samritha S — Interactive Personal Archive & Technical Portfolio
+<div align="center">
 
-A dual-mode personal archive and technical portfolio with an animated transition between the warm, editorial **Unfiltered View** and the dark **Filtered (Tech) View**.
+# ✦ Samritha S — Interactive Personal Archive & Technical Portfolio
 
-Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion (`motion/react`)**, **KokonutUI**, and **Bklit UI**.
+**Two sides of the same mind. One seamless interface.**
+
+A dual-persona web experience that flips between a warm, editorial **Unfiltered Archive** and a midnight-navy **Filtered (Tech) Portfolio** — complete with an interactive audio player, live telemetry, instant visitor notes wall, private geolocation analytics, and a local-only content studio.
+
+[![Live Site](https://img.shields.io/badge/Live-samritha--s.vercel.app-1B3228?style=for-the-badge&logo=vercel&logoColor=F5F0E6)](https://samritha-s.vercel.app)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React 19](https://img.shields.io/badge/React-19.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/badge/Supabase-Postgres_+_RLS-1C1C1C?style=for-the-badge&logo=supabase&logoColor=3ECF8E)](https://supabase.com)
+[![Vercel BotID](https://img.shields.io/badge/Vercel-BotID-111111?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/docs/botid)
+
+[Explore Live Site →](https://samritha-s.vercel.app) · [View API Map](#-api-routes) · [Architecture](#-architecture) · [Run Locally](#-run-locally)
+
+</div>
 
 ---
 
-## About This Project
+## ◈ Dual-Persona Experience
 
-This monorepo contains two decoupled Next.js applications sharing a JSON/Supabase content layer:
+A single centered navbar toggle switches the entire palette, typography mood, layout, and content between two distinct worlds — persisted in `localStorage` and animated smoothly via **Motion (`motion/react`)** + **Lenis**.
 
-- **`apps/web` (Public Portfolio — Port 3000):**
-  - **Dual-View Architecture (`ViewContext`):** Visitors start in **Unfiltered View** (warm ivory/sage/forest-green palette, Canva scrapbook collage, personal timeline, interactive hobby cards, and moderated Wall of Little Notes) and can switch seamlessly to **Filtered (Tech) View** (Midnight Navy palette, tech scrapbook collage, engineering milestones, filterable project cards, technology stack, competitions & research, live GitHub/LeetCode telemetry, and resume download). The active mode is persisted in `localStorage`.
-  - **Content & API Routes:** Reads initial site content from `/api/content` (backed by Supabase when configured, or `data/portfolio-content.json` and `portfolio-defaults.ts` as local fallbacks). Includes `/api/wall` (visitor notes submission + approved notes feed), `/api/contact` (contact form persistence/validation), and `/api/telemetry` (live GitHub & LeetCode stats with graceful fallback when offline or rate-limited).
-  - **Honest Scope Notes:** The contact form and Wall of Little Notes validate inputs, show inline loading/error/empty states, and write to the configured data store (`Supabase` or local JSON fallback); there is no outbound SMTP email server configured in `apps/web` by default.
-- **`apps/studio` (Private Admin Studio — Port 3001):**
-  - Standalone Next.js app for managing milestones, projects, photos, blog posts, theme settings, and moderating visitor notes submitted to the Wall.
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ✦ Unfiltered View *(Personal Archive)*
+*Warm ivory, sage, forest green & muted gold — editorial scrapbook aesthetic.*
+
+- **Scrapbook Hero & Editorial Pull-Quote** — Layered collage visuals paired with a refined plum/cream/gold quote card and satin-gold scroll ribbon.
+- **Personal Journey Timeline** — Date-free story slides reflecting curiosity, aesthetics, and growth.
+- **Interests & Little Obsessions** *(7 interactive cards — see below)*
+- **Wall of Little Notes** — Leave a named or anonymous note that publishes **instantly** to the wall (no approval queue), guarded by a honeypot and **Vercel BotID**, with moderation/deletion in the local Studio.
+- **Personal Contact** — Direct reach-out at `samritha.s1106@gmail.com` with validated form persistence.
+- **Feature-Flagged Sections (Ready to Launch)** — *The Written Word* (blog) and *Moments & Film Grain* (photo gallery) are backed up behind `src/lib/feature-flags.ts` (`SHOW_WRITTEN_WORD`, `SHOW_PHOTO_GALLERY`) so they can be flipped live once posts and photos are uploaded.
+
+</td>
+<td width="50%" valign="top">
+
+### ⌘ Filtered View *(Technical Portfolio)*
+*Midnight navy, deep teal & muted gold — engineering focus.*
+
+- **Tech Journey Timeline** — Chronological milestones from `2025` to `PRESENT` (first Python builds → ML/research → hackathons → full-stack AI products → DSA & DevOps).
+- **Work Experience** — Founder's Office Internship at Imagivite Technology.
+- **15 Original GitHub Projects** — Default **Featured** tab spotlights 6 standout builds (*KHATA*, *Saans*, *RippleGuard*, *FlawScope*, *Utsav Planner*, *StadiumPulse*), with tabs for **GenAI & Web**, **Data & ML**, and **All Projects**.
+- **Skills & Semester 4 Coursework** — Core engineering stack alongside 5 relevant Sem 4 courses.
+- **7 Achievements & Research** — Hackathon wins & finalist finishes (including *Zayathon*, *CodeWars v3.0*, *Pixel Era*, *PromptWars Virtual*, *India Runs on Voice 2026*) plus sole-authored *ICSHI 2026* research abstract.
+- **Live GitHub & LeetCode Telemetry** — Real-time stats rendered with custom **Bklit UI** `AreaChart` and `CommitGraph` components, with graceful offline fallbacks.
+- **Resume & Tech Contact** — Built-in PDF viewer/download (`/Samritha_S_Resume.pdf`) and contact channel (`samritha.25cse@sonatech.ac.in`).
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Project Structure
+## ♫ What Visitors Can Play With
+
+Inside **Interests & Little Obsessions**, every card is built to be tapped, flipped, or clicked:
+
+| Card | Interaction | Details |
+| :--- | :--- | :--- |
+| **Songs on Infinite Loop** | Play, pause, ±5s seek, scrub waveform, prev/next, **tap card to flip** | 9 pinned iTunes India 30s previews with smooth volume fade-out/fade-in crossfades, auto-advance, and a 3D flip revealing song & artist metadata. Automatically skips tracks without an active preview. |
+| **Quoting Movies By Heart** | Click to cycle quotes & flip card | **39 shuffled dialogues** across *Marvel*, *The Vampire Diaries*, *The Hunger Games*, and *The Maze Runner* — with dynamic per-character color-coded badges (e.g., blue for Cap, slate/dark for Damon Salvatore) and a cycling front preview. |
+| **Mint Chocolate Chip** | Interactive bite counter | Tactile scoop card tracking bites out of the dessert. |
+| **Wandering Without a Map** | Step counter | Interactive walk counter celebrating aimless exploring. |
+| **Petting Every Dog I See** | Pat counter | Clickable counter for universal dog-appreciation law. |
+| **Written in Ink & Moonlight** | Left-hinged page turn | Mini verse notebook with animated `rotateY` page-turning (`1/3` indicator). |
+| **Travelling & Postcards From the Future** | Card stack navigation | Overlapping physical postcard deck to flip through. |
+| **Wall of Little Notes** | Submit a note (named or anonymous) | Instant publishing to Supabase (or local JSON fallback), honeypot + Vercel BotID protection, deletable via local Studio. |
+
+---
+
+## ⚙ Under the Hood
+
+### Private Visitor Analytics (`/admin/visitors`)
+A lightweight, privacy-respecting analytics dashboard matching the portfolio's aesthetic:
+- Captures Vercel edge geolocation headers server-side (`x-vercel-ip-city`, `x-vercel-ip-country-region`, `x-vercel-ip-country`), referrer/source, and device/browser/OS type.
+- Generates a **non-reversible salted HMAC-SHA256 `visitor_hash`** to estimate unique visitors — no raw IPs, names, emails, or PII are ever stored. *(City-level IP geolocation is approximate and affected by VPNs/network routing.)*
+- Stores events in `public.visitor_events` with **Row Level Security (RLS) enabled and zero public policies**.
+- Uses Supabase's modern **`SUPABASE_SECRET_KEY` (`sb_secret_...`)** server-side only — never falling back to a legacy `service_role` JWT — paired with a `createSecretKeyFetch` wrapper for `@supabase/supabase-js@2.119.2` so PostgREST receives `apikey` without leaking an invalid Bearer header. Normalizes `SUPABASE_URL` via `new URL(raw).origin`.
+- Protected with HMAC-signed `HttpOnly` session cookies, password-gated `/admin/login`, `robots: { index: false, follow: false }`, and range filters (`24h`, `7d`, `30d`, `All Time`).
+
+### Bot Protection (`Vercel BotID`)
+- Client instrumentation (`apps/web/src/instrumentation-client.ts`) paired with server-side `checkBotId()` verification on `POST /api/wall` and `POST /api/contact`.
+
+### Local-Only Content Studio (`apps/studio` — Port `3001`)
+- Runs strictly locally for the site owner to manage `site_settings`, `projects`, `milestones`, `posts`, `photos`, `portfolio_content`, moderate/delete `wall_notes`, and upload images via Cloudinary — pushing changes directly to Supabase so the live site stays in sync without exposing an admin CMS publicly.
+
+### Stack Snapshot
+`Next.js 16 (App Router)` · `React 19` · `TypeScript` · `Tailwind CSS v4` · `Motion` & `Framer Motion` · `Lenis` · `Swiper` · `Lucide Icons` · `canvas-confetti` · `KokonutUI` · `Bklit UI` · `Supabase` · `Cloudinary` · `Vercel Analytics` · `Vercel BotID`
+
+---
+
+## ⟐ Architecture
+
+```mermaid
+flowchart LR
+  Visitor["Visitor Browser"] -->|UI + LocalStorage Mode| Web["apps/web (Next.js 16 · Vercel)"]
+  Web -->|Geo Headers| Track["POST /api/track"]
+  Web -->|BotID + Honeypot| PublicAPI["/api/wall · /api/contact"]
+  Web --> Media["/api/music · /api/telemetry"]
+  Media --> External["iTunes IN · GitHub · LeetCode"]
+  Track -->|sb_secret_ key + RLS| Supabase[("Supabase Postgres")]
+  PublicAPI --> Supabase
+  Web -->|GET /api/content| Supabase
+  Studio["apps/studio (Localhost :3001)"] -->|Admin Sync| Supabase
+  Studio -->|Media Upload| Cloudinary["Cloudinary"]
+  Owner["Owner Browser"] -->|Signed HttpOnly Cookie| Admin["/admin/visitors"]
+  Admin -->|/api/admin/visitors| Supabase
+```
+
+---
+
+## ⌘ API Routes (`apps/web`)
+
+| Route | Auth / Guard | Purpose |
+| :--- | :--- | :--- |
+| `GET /api/content` | Public | Loads portfolio content from Supabase (`site_settings`, `projects`, `milestones`, `posts`, `photos`, `portfolio_content`) with local JSON/defaults fallback |
+| `GET / POST /api/wall` | `POST`: BotID + honeypot | Fetches live notes feed and publishes new notes immediately (no approval queue) |
+| `POST /api/contact` | BotID + validation | Validates and persists contact form submissions *(no outbound SMTP server configured by default)* |
+| `GET /api/music` | Public (cached) | Looks up 9 pinned iTunes India track IDs and returns verified 30s preview URLs & artwork |
+| `GET /api/telemetry` | Public | Fetches live GitHub & LeetCode stats with graceful fallback when offline or rate-limited |
+| `POST /api/track` | Server geo headers | Logs anonymized visit event (city/region/country, referrer, device, salted HMAC hash) |
+| `POST /api/admin/auth/login` | Password | Validates `ADMIN_PASSWORD` and issues signed `HttpOnly` session cookie |
+| `POST /api/admin/auth/logout` | Session | Clears admin session cookie |
+| `GET /api/admin/visitors` | Signed session | Returns aggregated visitor stats, breakdowns, and recent activity filtered by time range |
+
+---
+
+## ⊞ Project Structure
 
 ```text
 ├── apps/
-│   ├── web/                     # Public portfolio app (Next.js 16 App Router)
-│   │   ├── public/collage/      # Complete Unfiltered & Tech Canva scrapbook PNGs
+│   ├── web/                          # Public portfolio & private /admin/visitors (Port 3000)
+│   │   ├── public/
+│   │   │   ├── collage/              # Unfiltered & Tech scrapbook collage assets
+│   │   │   └── Samritha_S_Resume.pdf # Embedded & downloadable resume
 │   │   └── src/
-│   │       ├── app/             # Page, error/404 boundaries, & API routes
+│   │       ├── app/
+│   │       │   ├── admin/            # Protected /admin/login & /admin/visitors dashboard
+│   │       │   ├── api/              # Content, wall, contact, music, telemetry, track & admin APIs
+│   │       │   └── page.tsx          # Dual-persona entry point
 │   │       ├── components/
-│   │       │   ├── bklit/       # AreaChart, CommitGraph (telemetry visualizations)
-│   │       │   ├── filtered/    # Tech View hero, timeline, projects, skills, CP, GitHub, resume
-│   │       │   ├── kokonutui/   # Button, ParticleButton, Card, FilterToggle, ConstellationField
-│   │       │   ├── shared/      # Navbar, Footer, Blog, PhotoGallery, ContactSection
-│   │       │   └── unfiltered/  # Unfiltered hero, timeline, interests, WallSection
-│   │       ├── context/         # ViewContext (view state, live content & localStorage sync)
-│   │       └── lib/             # Data store, defaults, Supabase client & helpers
+│   │       │   ├── admin/            # Visitors dashboard & tracker client
+│   │       │   ├── bklit/            # AreaChart & CommitGraph telemetry visualizations
+│   │       │   ├── filtered/         # Tech hero, timeline, experience, 15 projects, skills, CP, resume
+│   │       │   ├── kokonutui/        # Buttons, cards, FilterToggle, ConstellationField
+│   │       │   ├── shared/           # Centered 3-col Navbar, Footer, Contact, backed-up Blog & Gallery
+│   │       │   └── unfiltered/       # Editorial hero/quote, ribbon, timeline, 7 interactive cards, Wall
+│   │       ├── context/              # ViewContext (mode state, live content & localStorage sync)
+│   │       ├── instrumentation-client.ts  # Vercel BotID client initialization
+│   │       └── lib/                  # Feature flags, defaults, admin auth, Supabase secret client, analytics
 │   │
-│   └── studio/                  # Private Content Management Studio (Port 3001)
+│   └── studio/                       # Local-only Content Management Studio (Port 3001)
 ├── data/
-│   └── portfolio-content.json   # Local JSON fallback store
-├── package.json                 # Monorepo scripts
-└── pnpm-workspace.yaml          # PNPM workspace configuration
+│   └── portfolio-content.json        # Local JSON fallback store
+├── supabase/
+│   └── visitor_events.sql            # RLS-locked migration for public.visitor_events
+├── package.json                      # Monorepo scripts
+└── pnpm-workspace.yaml               # PNPM workspace config
 ```
 
 ---
 
-## How to Run It
+## ⚿ Environment Variables
+
+Both apps fall back gracefully to local defaults for public browsing. Never commit `.env.local` files or secret values.
+
+### `apps/web/.env.local`
+```env
+# Public Supabase client (content & wall fallback)
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+# Server-only Private Visitor Analytics (never exposed to browser)
+SUPABASE_URL=                 # Optional override; normalized to origin
+SUPABASE_SECRET_KEY=          # Modern sb_secret_... key (RLS-safe, server-only)
+ADMIN_PASSWORD=               # Password for /admin/login
+ANALYTICS_SECRET=             # Optional salt for HMAC visitor_hash
+ADMIN_SESSION_SECRET=         # Optional secret for signing session cookies
+```
+
+### `apps/studio/.env.local` *(local-only)*
+```env
+STUDIO_PASSWORD=
+SUPABASE_URL=
+SUPABASE_SERVICE_KEY=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+### Database Setup
+Run [`supabase/visitor_events.sql`](./supabase/visitor_events.sql) in your Supabase SQL Editor to create `public.visitor_events` with RLS enabled and zero public policies. Studio/web sync also supports `site_settings`, `projects`, `milestones`, `posts`, `photos`, `wall_notes`, and `portfolio_content`.
+
+---
+
+## ▸ Run Locally
 
 ### Prerequisites
 - **Node.js 20+**
-- **pnpm** (`npm install -g pnpm` if not installed)
+- **pnpm** (`npm install -g pnpm`)
 
-### 1. Install Dependencies
 ```bash
+# 1. Install dependencies
 pnpm install
-```
 
-### 2. Environment Variables (Optional)
-Both apps work out of the box using the local `data/portfolio-content.json` fallback. To enable Supabase persistence, create `apps/web/.env.local` (and `apps/studio/.env.local`) with:
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-### 3. Run Locally
-```bash
-# Public Portfolio (http://localhost:3000)
+# 2. Run public portfolio (http://localhost:3000)
 pnpm dev
 
-# Private Admin Studio (http://localhost:3001)
+# 3. Run private local admin studio (http://localhost:3001)
 pnpm dev:studio
 ```
 
-### 4. Typecheck, Lint & Production Build
+### Typecheck, Lint & Build
 ```bash
-# Typecheck
 pnpm --filter web exec tsc --noEmit
 pnpm --filter studio exec tsc --noEmit
-
-# Lint web app
 pnpm --filter web exec eslint src/
-
-# Production build (both apps)
 pnpm build
 ```
 
 ---
 
-## AI Usage Disclosure
+## ◈ AI Usage Disclosure
 
-AI coding assistance (Google Antigravity / Gemini) was used during the development of this project for:
+AI coding assistance (Google Antigravity / Gemini) was used during development for:
 - Scaffolding and refactoring React/TypeScript components, Tailwind CSS v4 responsive layouts, and `motion/react` animations.
-- Implementing API route fallback handling, loading/empty/error states, and `next/image` asset integration.
-- Upgrading workspace dependencies and drafting/updating project documentation.
+- Implementing API routes, Supabase integration, fallback/error handling, BotID checks, and private analytics plumbing.
+- Auditing repository setup and drafting documentation.
 
-All portfolio copy, personal stories, project descriptions, design direction, Canva scrapbook collages, and final review decisions were created and curated by Samritha S.
+All portfolio copy, personal stories, project selections, visual direction, scrapbook collages, and final product decisions were created and curated by **Samritha S**.
+
+<div align="center">
+  <sub>Made with curiosity, late-night playlists, and far too many movie quotes · <a href="https://samritha-s.vercel.app">samritha-s.vercel.app</a></sub>
+</div>
