@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ViewProvider } from "@/context/view-context";
 import { SmoothScrollProvider } from "@/components/shared/smooth-scroll";
+import { VisitorTracker } from "@/components/shared/visitor-tracker";
 
 const serifFont = Cormorant_Garamond({
   variable: "--font-serif",
@@ -37,6 +38,7 @@ export default function RootLayout({
           <ViewProvider>{children}</ViewProvider>
         </SmoothScrollProvider>
         <Analytics />
+        <VisitorTracker />
       </body>
     </html>
   );
