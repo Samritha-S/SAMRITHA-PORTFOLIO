@@ -35,8 +35,7 @@ export function FilterToggle() {
           }`}
         >
           <Sparkles className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-          <span>Unfiltered</span>
-          <span className="text-[10px] opacity-70 hidden sm:inline">(Raw)</span>
+          <span>Unscripted</span>
 
           {!isFiltered && (
             <motion.div
@@ -62,8 +61,7 @@ export function FilterToggle() {
           }`}
         >
           <Terminal className="w-3.5 h-3.5 text-[var(--accent-gold)]" />
-          <span>Filtered</span>
-          <span className="text-[10px] opacity-70 hidden sm:inline">(Tech)</span>
+          <span>Engineered</span>
 
           {isFiltered && (
             <motion.div

@@ -124,7 +124,7 @@ export const DEFAULT_SECTIONS: PortfolioSections = {
   theme: DEFAULT_THEME,
   about: {
     unfiltered: {
-      pill: "Unfiltered Personal Space",
+      pill: "Unscripted Personal Space",
       tagline: "I'm Samritha — but Sam works just fine.",
       paragraphs: [
         "I'm someone who's constantly observing, thinking, questioning, and imagining. I tend to notice little details that other people might overlook, and I have a habit of turning random thoughts into entire stories in my head.",

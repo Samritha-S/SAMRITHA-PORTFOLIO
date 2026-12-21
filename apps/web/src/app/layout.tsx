@@ -20,7 +20,7 @@ const sansFont = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Samritha S — Interactive Personal Archive & Portfolio",
-  description: "A dual-persona interactive space: unfiltered personal stories and filtered engineering portfolio.",
+  description: "A dual-persona interactive space: unscripted personal stories and engineered technical portfolio.",
 };
 
 export default function RootLayout({
