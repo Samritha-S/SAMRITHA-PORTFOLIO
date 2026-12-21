@@ -58,6 +58,7 @@ const projects: ProjectItem[] = [
       "Explainable open-source dependency-risk intelligence and blast-radius simulator (UN SDG 9). Maps, scores, and simulates compromise propagation across npm and PyPI dependency graphs to highlight high-impact supply-chain risk.",
     tags: ["Python", "Graph Intelligence", "Supply Chain", "Risk Scoring"],
     repoUrl: "https://github.com/Samritha-S/RIPPLEGUARD",
+    demoUrl: "https://rippleguard.streamlit.app/",
     award: "UN SDG 9",
     featured: true,
   },
