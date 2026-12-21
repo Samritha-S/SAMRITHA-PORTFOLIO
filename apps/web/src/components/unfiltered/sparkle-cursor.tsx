@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
 
 const CURSOR_CLASS = "unfiltered-sparkle-cursor";
 const CURSOR_SIZE = 36;
@@ -8,14 +8,21 @@ const CURSOR_SIZE = 36;
 const HOTSPOT_X = 10;
 const HOTSPOT_Y = 15;
 
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () =>
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const getServerSnapshot = () => false;
+
 export function SparkleCursor() {
+  const isDesktopPointer = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
   const cursorRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!mediaQuery.matches) return;
+    if (!isDesktopPointer) return;
 
     const root = document.documentElement;
     const el = cursorRef.current;
@@ -70,7 +77,9 @@ export function SparkleCursor() {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, []);
+  }, [isDesktopPointer]);
+
+  if (!isDesktopPointer) return null;
 
   return (
     // eslint-disable-next-line @next/next/no-img-element

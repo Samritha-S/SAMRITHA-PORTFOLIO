@@ -21,6 +21,7 @@ import { WallSection } from "@/components/unfiltered/wall-section";
 
 // Filtered Components
 import { FilteredHeroAbout } from "@/components/filtered/hero-about";
+import GlowCursor from "@/components/filtered/glow-cursor";
 import { FilteredJourneyTimeline } from "@/components/filtered/journey-timeline";
 import { ExperienceProjects } from "@/components/filtered/experience-projects";
 import { SkillsSection } from "@/components/filtered/skills-section";
@@ -86,6 +87,25 @@ export default function Home() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.45, ease: "easeInOut" }}
             >
+              {/* WebGL2 Glow Cursor (Tech view only) */}
+              <GlowCursor
+                color="#B49A68"
+                intensity={1.3}
+                trailWidth={3}
+                linger={1.4}
+                glow={1.2}
+                clickBurst
+                theme="dark"
+                style={{
+                  position: "fixed",
+                  inset: 0,
+                  width: "100vw",
+                  height: "100vh",
+                  pointerEvents: "none",
+                  zIndex: 40,
+                }}
+              />
+
               {/* 1. Hero (section-base) & 2. About Samritha (section-elevated) */}
               <FilteredHeroAbout />
 
