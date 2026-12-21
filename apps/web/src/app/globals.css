@@ -198,3 +198,11 @@
   background: var(--accent-gold);
 }
 
+/* Custom Sparkle Cursor — scoped strictly to Unfiltered desktop view */
+@media (hover: hover) and (pointer: fine) {
+  html.unfiltered-sparkle-cursor,
+  html.unfiltered-sparkle-cursor * {
+    cursor: none !important;
+  }
+}
+

@@ -13,6 +13,7 @@ import { ContactSection } from "@/components/shared/contact-section";
 
 // Unfiltered Components
 import { UnfilteredHero, UnfilteredAbout } from "@/components/unfiltered/hero-about";
+import { SparkleCursor } from "@/components/unfiltered/sparkle-cursor";
 import { UnfilteredScrollStringWrapper } from "@/components/unfiltered/unfiltered-scroll-string";
 import { UnfilteredJourneyTimeline } from "@/components/unfiltered/journey-timeline";
 import { InterestsSection } from "@/components/unfiltered/interests-section";
@@ -46,6 +47,9 @@ export default function Home() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.45, ease: "easeInOut" }}
             >
+              {/* Custom Pixel-Art Sparkle Cursor (Unfiltered only) */}
+              <SparkleCursor />
+
               {/* 1. Hero (section-base) */}
               <UnfilteredHero />
 
