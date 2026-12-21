@@ -37,8 +37,15 @@ export function FilteredHeroAbout() {
     <>
       {/* 1. Hero Section */}
       <section
-        className="min-h-screen pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-28 lg:pb-12 px-6 sm:px-10 lg:pl-24 lg:pr-8 section-base flex items-center justify-center relative overflow-x-hidden"
+        className="min-h-screen pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-28 lg:pb-12 px-6 sm:px-10 lg:pl-24 lg:pr-8 section-base flex items-center justify-center relative overflow-hidden"
       >
+        <ConstellationField
+          className="absolute inset-0 pointer-events-none opacity-80"
+          backgroundColor="transparent"
+          density={11500}
+          connectionDistance={135}
+          speed={0.09}
+        />
         <div className="max-w-[1200px] mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,464px)_minmax(0,1fr)] items-center gap-10 sm:gap-12 lg:gap-8 xl:gap-10">
             {/* Left: Existing Tech Hero Introduction */}
