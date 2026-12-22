@@ -1,6 +1,6 @@
 # `apps/web` — Public Portfolio & Private Analytics
 
-Public-facing Next.js 16 (App Router) application powering **[samritha-s.vercel.app](https://samritha-s.vercel.app)** — the dual-persona **Unfiltered Archive** and **Filtered (Tech) Portfolio** for Samritha S.
+Public-facing Next.js 16 (App Router) application powering **[samritha-s.vercel.app](https://samritha-s.vercel.app)** — the dual-persona **Unscripted** archive and **Engineered** technical portfolio for Samritha S.
 
 See the root [README.md](../../README.md) for the full feature showcase, architecture diagram, environment variables, database setup, and AI usage disclosure.
 
@@ -8,7 +8,7 @@ See the root [README.md](../../README.md) for the full feature showcase, archite
 
 | Path | Description |
 | :--- | :--- |
-| `/` | Dual-mode portfolio (**Unfiltered** personal archive + **Filtered** technical portfolio) |
+| `/` | Dual-mode portfolio (**Unscripted** personal archive + **Engineered** technical portfolio) |
 | `/admin/login` | Password-gated login for private visitor analytics (`noindex`) |
 | `/admin/visitors` | Protected geolocation & traffic analytics dashboard (`noindex`) |
 | `/api/content` | Portfolio content loader (Supabase + local JSON/defaults fallback) |

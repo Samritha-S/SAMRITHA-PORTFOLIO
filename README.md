@@ -4,7 +4,7 @@
 
 **Two sides of the same mind. One seamless interface.**
 
-A dual-persona web experience that flips between a warm, editorial **Unfiltered Archive** and a midnight-navy **Filtered (Tech) Portfolio** — complete with an interactive audio player, live telemetry, instant visitor notes wall, private geolocation analytics, and a local-only content studio.
+A dual-persona web experience that flips between a warm, editorial **Unscripted** archive and a midnight-navy **Engineered** portfolio — complete with custom per-mode cursors, an interactive audio player, full-bleed horizontal notes pinboard, live telemetry, private geolocation analytics, and a local-only content studio.
 
 [![Live Site](https://img.shields.io/badge/Live-samritha--s.vercel.app-1B3228?style=for-the-badge&logo=vercel&logoColor=F5F0E6)](https://samritha-s.vercel.app)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
@@ -28,26 +28,28 @@ A single centered navbar toggle switches the entire palette, typography mood, la
 <tr>
 <td width="50%" valign="top">
 
-### ✦ Unfiltered View *(Personal Archive)*
+### ✦ Unscripted View *(Personal Archive)*
 *Warm ivory, sage, forest green & muted gold — editorial scrapbook aesthetic.*
 
+- **Custom Pixel-Art Sparkle Cursor** — Crisp `36×36px` golden-yellow pixel-art sparkle cursor (`useSyncExternalStore`, SSR-safe, touch-disabled) scoped strictly to Unscripted.
 - **Scrapbook Hero & Editorial Pull-Quote** — Layered collage visuals paired with a refined plum/cream/gold quote card and satin-gold scroll ribbon.
 - **Personal Journey Timeline** — Date-free story slides reflecting curiosity, aesthetics, and growth.
 - **Interests & Little Obsessions** *(7 interactive cards — see below)*
-- **Wall of Little Notes** — Leave a named or anonymous note that publishes **instantly** to the wall (no approval queue), guarded by a honeypot and **Vercel BotID**, with moderation/deletion in the local Studio.
+- **Wall of Little Notes** — Full-bleed **2-row horizontal pinboard** that extends rightward infinitely behind the floating **Pin a Note** card (with a soft dissolve edge, hidden bottom scrollbar, snap-proximity, mouse-wheel sideways pan, and arrow controls). Named or anonymous notes publish **instantly** (no approval queue), guarded by a honeypot and **Vercel BotID**, with moderation/deletion in the local Studio.
 - **Personal Contact** — Direct reach-out at `samritha.s1106@gmail.com` with validated form persistence.
 - **Feature-Flagged Sections (Ready to Launch)** — *The Written Word* (blog) and *Moments & Film Grain* (photo gallery) are backed up behind `src/lib/feature-flags.ts` (`SHOW_WRITTEN_WORD`, `SHOW_PHOTO_GALLERY`) so they can be flipped live once posts and photos are uploaded.
 
 </td>
 <td width="50%" valign="top">
 
-### ⌘ Filtered View *(Technical Portfolio)*
+### ⌘ Engineered View *(Technical Portfolio)*
 *Midnight navy, deep teal & muted gold — engineering focus.*
 
+- **WebGL2 Fluid GlowCursor & Hero Constellations** — Custom `#B49A68` antique-gold fluid light trail with click bursts (`pointer-events: none` full-viewport overlay) paired with subtle drifting constellations (`ConstellationField`) in the Engineered hero background.
 - **Tech Journey Timeline** — Chronological milestones from `2025` to `PRESENT` (first Python builds → ML/research → hackathons → full-stack AI products → DSA & DevOps).
 - **Work Experience** — Founder's Office Internship at Imagivite Technology.
 - **15 Original GitHub Projects** — Default **Featured** tab spotlights 6 standout builds (*KHATA*, *Saans*, *RippleGuard*, *FlawScope*, *Utsav Planner*, *StadiumPulse*), with tabs for **GenAI & Web**, **Data & ML**, and **All Projects**.
-- **Skills & Semester 4 Coursework** — Core engineering stack alongside 5 relevant Sem 4 courses.
+- **GitHub-Verified Technology Stack & Semester 4 Coursework** — 6 accurately populated categories (*Languages*, *Frontend & Mobile*, *Backend & APIs*, *AI & Data*, *Databases & Cloud*, *Tools & Workflow*) alongside 5 core Sem 4 courses.
 - **7 Achievements & Research** — Hackathon wins & finalist finishes (including *Zayathon*, *CodeWars v3.0*, *Pixel Era*, *PromptWars Virtual*, *India Runs on Voice 2026*) plus sole-authored *ICSHI 2026* research abstract.
 - **Live GitHub & LeetCode Telemetry** — Real-time stats rendered with custom **Bklit UI** `AreaChart` and `CommitGraph` components, with graceful offline fallbacks.
 - **Resume & Tech Contact** — Built-in PDF viewer/download (`/Samritha_S_Resume.pdf`) and contact channel (`samritha.25cse@sonatech.ac.in`).
@@ -71,7 +73,7 @@ Inside **Interests & Little Obsessions**, every card is built to be tapped, flip
 | **Petting Every Dog I See** | Pat counter | Clickable counter for universal dog-appreciation law. |
 | **Written in Ink & Moonlight** | Left-hinged page turn | Mini verse notebook with animated `rotateY` page-turning (`1/3` indicator). |
 | **Travelling & Postcards From the Future** | Card stack navigation | Overlapping physical postcard deck to flip through. |
-| **Wall of Little Notes** | Submit a note (named or anonymous) | Instant publishing to Supabase (or local JSON fallback), honeypot + Vercel BotID protection, deletable via local Studio. |
+| **Wall of Little Notes** | Submit a note & scroll sideways | Instant publishing (named or anonymous) onto a full-bleed 2-row horizontal pinboard with soft fade behind the floating form, hidden scrollbar, wheel pan, and arrow buttons. Guarded by honeypot + Vercel BotID; deletable via local Studio. |
 
 ---
 
@@ -138,7 +140,8 @@ flowchart LR
 ├── apps/
 │   ├── web/                          # Public portfolio & private /admin/visitors (Port 3000)
 │   │   ├── public/
-│   │   │   ├── collage/              # Unfiltered & Tech scrapbook collage assets
+│   │   │   ├── collage/              # Unscripted & Engineered scrapbook collage assets
+│   │   │   ├── cursors/              # Custom pixel-art sparkle cursor asset
 │   │   │   └── Samritha_S_Resume.pdf # Embedded & downloadable resume
 │   │   └── src/
 │   │       ├── app/
@@ -148,10 +151,10 @@ flowchart LR
 │   │       ├── components/
 │   │       │   ├── admin/            # Visitors dashboard & tracker client
 │   │       │   ├── bklit/            # AreaChart & CommitGraph telemetry visualizations
-│   │       │   ├── filtered/         # Tech hero, timeline, experience, 15 projects, skills, CP, resume
+│   │       │   ├── filtered/         # Engineered hero, constellations, GlowCursor, experience, 15 projects, skills, CP, resume
 │   │       │   ├── kokonutui/        # Buttons, cards, FilterToggle, ConstellationField
 │   │       │   ├── shared/           # Centered 3-col Navbar, Footer, Contact, backed-up Blog & Gallery
-│   │       │   └── unfiltered/       # Editorial hero/quote, ribbon, timeline, 7 interactive cards, Wall
+│   │       │   └── unfiltered/       # Unscripted hero/quote, SparkleCursor, ribbon, timeline, 7 cards, horizontal Wall
 │   │       ├── context/              # ViewContext (mode state, live content & localStorage sync)
 │   │       ├── instrumentation-client.ts  # Vercel BotID client initialization
 │   │       └── lib/                  # Feature flags, defaults, admin auth, Supabase secret client, analytics
